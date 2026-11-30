@@ -1,41 +1,41 @@
 {
- "zaktualizowano": "2026-11-27T23:21+00:00",
- "stan_na": "2026-11-27",
+ "zaktualizowano": "2026-11-30T23:30+00:00",
+ "stan_na": "2026-11-30",
  "kapital_startowy_pln": 100000.0,
  "data_startu": "2026-01-13",
  "benchmark": "S&P 500",
- "kurs_usdpln": 4.0754,
+ "kurs_usdpln": 4.1031,
  "podsumowanie": {
-  "wartosc_pln": 112598.22,
-  "gotowka_pln": 52810.76,
-  "gotowka_waga": 46.9,
-  "zwrot_od_startu": 12.6,
-  "benchmark_od_startu": 18.36,
-  "zmiana_dzienna": -0.07,
-  "benchmark_zmiana_dzienna": 1.6,
+  "wartosc_pln": 114640.65,
+  "gotowka_pln": 53169.71,
+  "gotowka_waga": 46.38,
+  "zwrot_od_startu": 14.64,
+  "benchmark_od_startu": 19.93,
+  "zmiana_dzienna": 1.81,
+  "benchmark_zmiana_dzienna": 0.65,
   "liczba_pozycji": 4
  },
  "okresy": {
   "1M": {
-   "f": -2.42,
-   "b": -3.08
+   "f": 1.42,
+   "b": 1.29
   },
   "3M": {
-   "f": 4.75,
-   "b": 3.64
+   "f": 6.09,
+   "b": 5.08
   },
   "6M": {
-   "f": 6.46,
-   "b": 7.8
+   "f": 8.99,
+   "b": 9.18
   },
   "YTD": {
-   "f": 12.6,
-   "b": 18.36
+   "f": 14.64,
+   "b": 19.93
   },
   "1R": null,
   "start": {
-   "f": 12.6,
-   "b": 18.36
+   "f": 14.64,
+   "b": 19.93
   }
  },
  "pozycje": [
@@ -48,12 +48,12 @@
    "raport": "pliki/analizy/fundusz-index-cvx-2026-10.pdf",
    "autorzy": "Mikołaj Bujacz, Hubert Kamiński, Kacper Ziętek",
    "liczba_akcji": 23.464,
-   "kurs_usd": 212.45,
-   "wartosc_pln": 20315.61,
+   "kurs_usd": 211.99,
+   "wartosc_pln": 20409.41,
    "koszt_pln": 16000.0,
-   "waga": 18.04,
-   "zwrot": 26.97,
-   "zmiana_dzienna": 0.71
+   "waga": 17.8,
+   "zwrot": 27.56,
+   "zmiana_dzienna": -0.22
   },
   {
    "ticker": "WMB",
@@ -64,12 +64,12 @@
    "raport": "pliki/analizy/fundusz-index-wmb-2026-10.pdf",
    "autorzy": "Szymon Jakubowski, Wojciech Łopatecki, Mikołaj Małek",
    "liczba_akcji": 57.0172,
-   "kurs_usd": 67.13,
-   "wartosc_pln": 15598.85,
+   "kurs_usd": 67.66,
+   "wartosc_pln": 15828.87,
    "koszt_pln": 15000.0,
-   "waga": 13.85,
-   "zwrot": 3.99,
-   "zmiana_dzienna": 1.02
+   "waga": 13.81,
+   "zwrot": 5.53,
+   "zmiana_dzienna": 0.79
   },
   {
    "ticker": "GOOGL",
@@ -80,12 +80,12 @@
    "raport": "pliki/analizy/fundusz-index-googl-2026-10.pdf",
    "autorzy": "Filip Timofiejczuk, Paweł Osiński, Jakub Kochański",
    "liczba_akcji": 10.8054,
-   "kurs_usd": 274.96,
-   "wartosc_pln": 12108.25,
+   "kurs_usd": 295.16,
+   "wartosc_pln": 13086.14,
    "koszt_pln": 13000.0,
-   "waga": 10.75,
-   "zwrot": -6.86,
-   "zmiana_dzienna": 0.68
+   "waga": 11.41,
+   "zwrot": 0.66,
+   "zmiana_dzienna": 7.35
   },
   {
    "ticker": "EME",
@@ -96,12 +96,12 @@
    "raport": "pliki/analizy/fundusz-index-eme-2026-10.pdf",
    "autorzy": "Michał Bożek, Krzysztof Paś",
    "liczba_akcji": 4.5463,
-   "kurs_usd": 634.97,
-   "wartosc_pln": 11764.74,
+   "kurs_usd": 651.15,
+   "wartosc_pln": 12146.52,
    "koszt_pln": 11000.0,
-   "waga": 10.45,
-   "zwrot": 6.95,
-   "zmiana_dzienna": 0.99
+   "waga": 10.6,
+   "zwrot": 10.42,
+   "zmiana_dzienna": 2.55
   }
  ],
  "gotowka": {
@@ -116,8 +116,8 @@
   {
    "ticker": "AMD",
    "nazwa": "Advanced Micro Devices",
-   "kurs_usd": 424.54,
-   "zmiana_dzienna": 4.56
+   "kurs_usd": 427.78,
+   "zmiana_dzienna": 0.76
   }
  ],
  "transakcje": [
@@ -2470,6 +2470,17 @@
     "GOOGL": 10.8,
     "WMB": 13.9,
     "CVX": 18.0
+   }
+  },
+  {
+   "d": "2026-11-30",
+   "f": 114640.65,
+   "b": 119934.12,
+   "w": {
+    "EME": 10.6,
+    "GOOGL": 11.4,
+    "WMB": 13.8,
+    "CVX": 17.8
    }
   }
  ],
