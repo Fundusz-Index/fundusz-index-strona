@@ -70,7 +70,7 @@ Ten plik czyta każdy czat, który pracuje nad stroną. Aktualizuj go, gdy zmien
 - Ze starego opisu funduszu bierzemy tylko liczby: 25+ lat, 300+ prezentacji, 60+ opracowań. Sponsor Willway i dawny koordynator są nieaktualni, nie wspominaj o nich.
 - Zdjęcia i nazwiska członków tylko za zgodą. Pola w `[nawiasach]` to miejsca do uzupełnienia; nie wolno ich zostawić na stronie publicznej.
 - Linki do plików oznaczamy samym „(PDF)”, bez rozmiaru pliku.
-- Kontakt funduszu: funduszindex@knrkindex.pl. LinkedIn: linkedin.com/company/index-fund.
+- Kontakt funduszu: funduszindex@knrkindex.pl. LinkedIn: linkedin.com/company/index-fund. Facebook: facebook.com/profile.php?id=61596838176629. Instagram: instagram.com/fundusz.index. TikTok: tiktok.com/@funduszindex. Linki do wszystkich czterech są w stopce każdej strony, w sekcji Kontakt (`o-funduszu.html`) i w `sameAs` danych strukturalnych (`index.html`).
 
 ## Jak pracować
 
