@@ -13,6 +13,7 @@ def strony():
     analizy += ["artykuly/" + p.name for p in sorted((ROOT / "artykuly").glob("*.html"))]
     en = ["en/" + p.name for p in sorted((ROOT / "en").glob("*.html")) if p.name not in POMIN]
     en = sorted(en, key=lambda n: (n != "en/index.html", n))
+    en += ["en/artykuly/" + p.name for p in sorted((ROOT / "en" / "artykuly").glob("*.html"))]
     return pl, analizy, en
 
 
@@ -30,9 +31,9 @@ def tresc():
     wpisy = []
     for s in pl + analizy + en:
         para = None
-        if s in pl and "en/" + s in en:
+        if not s.startswith("en/") and "en/" + s in en:
             para = (s, "en/" + s)
-        elif s.startswith("en/") and s[3:] in pl:
+        elif s.startswith("en/") and s[3:] in pl + analizy:
             para = (s[3:], s)
         linki = ""
         if para:

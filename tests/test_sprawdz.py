@@ -14,7 +14,7 @@ import sprawdz_dane as S  # noqa: E402
 class TestSprawdzanie(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        for nazwa in ("data", "analizy", "assets", "pliki", "en", "i18n"):
+        for nazwa in ("data", "analizy", "artykuly", "assets", "pliki", "en", "i18n"):
             shutil.copytree(ROOT / nazwa, self.tmp / nazwa)
         for plik in ROOT.glob("*.html"):
             shutil.copy(plik, self.tmp / plik.name)

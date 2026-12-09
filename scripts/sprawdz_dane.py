@@ -214,6 +214,9 @@ def sprawdz_artykuly(r):
             r.blad(gdzie, f"dział '{x['dzial']}' musi być jednym z: {', '.join(sorted(DZIALY))}")
         if x.get("data") and not data_ok(x["data"]):
             r.blad(gdzie, f"data '{x['data']}' musi mieć format RRRR-MM-DD")
+        en = x.get("link_en")
+        if en and not re.match(r"^https?:", en) and not (ROOT / en).is_file():
+            r.blad(gdzie, f"pole 'link_en' wskazuje plik, którego nie ma: {en}")
 
 
 def sprawdz_ogloszenie(r):
@@ -246,7 +249,7 @@ class Linki(HTMLParser):
 
 
 def sprawdz_strony(r):
-    for plik in sorted(ROOT.glob("*.html")) + sorted((ROOT / "analizy").glob("*.html")) + sorted((ROOT / "artykuly").glob("*.html")) + sorted((ROOT / "en").glob("*.html")):
+    for plik in sorted(ROOT.glob("*.html")) + sorted((ROOT / "analizy").glob("*.html")) + sorted((ROOT / "artykuly").glob("*.html")) + sorted((ROOT / "en").glob("*.html")) + sorted((ROOT / "en" / "artykuly").glob("*.html")):
         tekst = plik.read_text(encoding="utf-8")
         wzgl = plik.relative_to(ROOT).as_posix()
         p = Linki()

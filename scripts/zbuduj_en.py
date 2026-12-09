@@ -3,6 +3,10 @@
 Polskie strony są źródłem. Skrypt kopiuje je, podmienia teksty według słownika, poprawia ścieżki
 i przełącznik języka. Generuje też assets/js/en.js (słownik dla skryptów i danych).
 
+Artykuły (artykuly/*.html) mają wersję angielską w en/artykuly/, jeśli istnieje słownik artykułu
+i18n/artykuly/<nazwa pliku>.json (pola 'teksty' i opcjonalnie 'bez_zmian'). Słownik artykułu nie trafia
+do assets/js/en.js, więc długie teksty nie obciążają pozostałych stron.
+
 Uruchom po każdej zmianie na stronie:   python3 scripts/zbuduj_en.py
 Sprawdzenie bez zapisu (kod wyjścia 1):  python3 scripts/zbuduj_en.py --sprawdz
 Lista tekstów bez tłumaczenia:          python3 scripts/zbuduj_en.py --braki
@@ -22,12 +26,23 @@ STRONY = ["index.html", "portfel.html", "analizy.html", "artykuly.html", "o-fund
 ATRYBUTY = ("aria-label", "alt", "title", "placeholder")
 META = ('name="description"', 'property="og:title"', 'property="og:description"', 'name="twitter:title"')
 ZNACZNIK = re.compile(r"(<!--[\s\S]*?-->|<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>)")
+SLOWNIKI_ART = REPO / "i18n" / "artykuly"
 LITERA = re.compile(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]")
 
 
 def wczytaj():
     d = json.loads(SLOWNIK.read_text(encoding="utf-8"))
     return d["teksty"], set(d.get("bez_zmian", []))
+
+
+def artykuly():
+    """Artykuły, które mają słownik: [(nazwa pliku bez .html, teksty, bez_zmian)]."""
+    wynik = []
+    for p in sorted(SLOWNIKI_ART.glob("*.json")) if SLOWNIKI_ART.is_dir() else []:
+        if (REPO / "artykuly" / (p.stem + ".html")).is_file():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            wynik.append((p.stem, d.get("teksty", {}), set(d.get("bez_zmian", []))))
+    return wynik
 
 
 def klucz(s):
@@ -48,8 +63,14 @@ def tlumacz(surowy, teksty, bez_zmian, braki, w_atrybucie=False):
     return surowy
 
 
-def sciezka(link):
+def sciezka(link, artykul=False):
     """Linki do przetłumaczonych stron zostają w en/. Reszta wskazuje katalog wyżej."""
+    if artykul:
+        # Źródło leży w artykuly/, wynik w en/artykuly/: '../portfel.html' to już en/portfel.html.
+        if not link.startswith("../"):
+            return link
+        cel = link[3:].split("#")[0].split("?")[0]
+        return link if cel in STRONY else "../" + link
     if re.match(r"^(https?:|mailto:|tel:|#|data:|\.\./)", link) or not link:
         return link
     cel = link.split("#")[0].split("?")[0]
@@ -59,6 +80,7 @@ def sciezka(link):
 
 
 def znacznik(tag, teksty, bez_zmian, braki, nazwa):
+    artykul = nazwa.startswith("artykuly/")
     if tag.startswith("<!--") or tag.startswith("<script") and "src=" not in tag[:200] or tag.startswith("<style"):
         return tag
     if tag.startswith("<html"):
@@ -71,11 +93,17 @@ def znacznik(tag, teksty, bez_zmian, braki, nazwa):
         return tag.replace("https://fundusz.knrkindex.pl/", "https://fundusz.knrkindex.pl/en/")
     if tag.startswith("<meta") and any(m in tag for m in META):
         return re.sub(r'content="([^"]*)"', lambda m: 'content="' + tlumacz(m.group(1), teksty, bez_zmian, braki, True) + '"', tag)
+    if artykul and tag.startswith("<meta") and 'property="og:image"' in tag:
+        return tag.replace('.png"', '-en.png"')
     if tag.startswith("<body"):
+        if artykul:
+            return tag.replace('data-base="../"', 'data-base="../../" data-pages="../"')
         return tag.replace('data-base=""', 'data-base="../" data-pages=""')
     if 'class="lang-switch"' in tag:
-        return '<a class="lang-switch" href="../%s" hreflang="pl" lang="pl" aria-label="Polska wersja strony">' % nazwa
-    tag = re.sub(r'\b(href|src)="([^"]*)"', lambda m: m.group(1) + '="' + sciezka(m.group(2)) + '"', tag)
+        return '<a class="lang-switch" href="%s%s" hreflang="pl" lang="pl" aria-label="Polska wersja strony">' % ("../../" if artykul else "../", nazwa)
+    if tag.startswith("<link") and 'rel="alternate"' in tag:
+        return tag
+    tag = re.sub(r'\b(href|src)="([^"]*)"', lambda m: m.group(1) + '="' + sciezka(m.group(2), artykul) + '"', tag)
     for a in ATRYBUTY:
         tag = re.sub(r'\b%s="([^"]*)"' % a, lambda m: a + '="' + tlumacz(m.group(1), teksty, bez_zmian, braki, True) + '"', tag)
     return tag
@@ -97,7 +125,8 @@ def zbuduj_strone(nazwa, teksty, bez_zmian, braki):
         else:
             wynik.append(tlumacz(cz, teksty, bez_zmian, braki))
     out = "".join(wynik)
-    out = out.replace('<script src="../assets/js/wspolne.js', '<script src="../assets/js/en.js" defer></script>\n<script src="../assets/js/wspolne.js', 1)
+    g = "../../" if nazwa.startswith("artykuly/") else "../"
+    out = out.replace('<script src="%sassets/js/wspolne.js' % g, '<script src="%sassets/js/en.js" defer></script>\n<script src="%sassets/js/wspolne.js' % (g, g), 1)
     return out
 
 
@@ -120,6 +149,17 @@ def zbuduj(zapisz=True):
     for nazwa in STRONY:
         cel = REPO / "en" / nazwa
         nowa = wersje.przepisz(zbuduj_strone(nazwa, teksty, bez_zmian, braki), cel.parent)
+        if not cel.exists() or cel.read_text(encoding="utf-8") != nowa:
+            rozne.append("en/" + nazwa)
+            if zapisz:
+                cel.write_text(nowa, encoding="utf-8")
+    (REPO / "en" / "artykuly").mkdir(exist_ok=True)
+    for stem, t_art, bz_art in artykuly():
+        nazwa = "artykuly/%s.html" % stem
+        cel = REPO / "en" / nazwa
+        polaczone = dict(teksty)
+        polaczone.update(t_art)
+        nowa = wersje.przepisz(zbuduj_strone(nazwa, polaczone, bez_zmian | bz_art, braki), cel.parent)
         if not cel.exists() or cel.read_text(encoding="utf-8") != nowa:
             rozne.append("en/" + nazwa)
             if zapisz:

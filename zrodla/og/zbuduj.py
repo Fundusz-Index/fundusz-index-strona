@@ -42,6 +42,15 @@ def obrazki():
             "tytul": a["tytul"],
             "dol": "Autor: <b>%s</b>" % a["autor"],
         }
+        if a.get("link_en"):  # artykuł ma tłumaczenie: osobny obrazek z angielskim tytułem
+            en = json.loads((REPO / "i18n" / "en.json").read_text(encoding="utf-8"))["teksty"]
+            mies_en = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+            yield "artykul-" + Path(link).stem + "-en", {
+                "gora": "KNRK INDEX · Krakow University of Economics",
+                "etykieta": "%s · %d %s %s" % (en.get(a["dzial"], a["dzial"]), int(dzien), mies_en[int(mies) - 1], rok),
+                "tytul": en.get(a["tytul"], a["tytul"]),
+                "dol": "Author: <b>%s</b>" % a["autor"],
+            }
 
 
 async def main():

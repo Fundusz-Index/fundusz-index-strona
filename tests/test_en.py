@@ -60,5 +60,23 @@ class TestWersjaAngielska(unittest.TestCase):
             self.assertNotIn("claude:viewport", html)
 
 
+    def test_artykuly_ze_slownikiem_maja_wersje_angielska(self):
+        """Artykuł ze słownikiem i18n/artykuly/<nazwa>.json: strona w en/artykuly/, przełączniki w obie strony, link_en na liście."""
+        lista = json.loads((ROOT / "data" / "artykuly.json").read_text(encoding="utf-8"))
+        for stem, _, _ in zbuduj_en.artykuly():
+            pl = (ROOT / "artykuly" / (stem + ".html")).read_text(encoding="utf-8")
+            en = (ROOT / "en" / "artykuly" / (stem + ".html")).read_text(encoding="utf-8")
+            self.assertIn('<a class="lang-switch" href="../en/artykuly/%s.html" hreflang="en"' % stem, pl)
+            self.assertIn('<a class="lang-switch" href="../../artykuly/%s.html" hreflang="pl"' % stem, en)
+            self.assertIn('<html lang="en">', en)
+            self.assertIn('hreflang="en" href="https://fundusz.knrkindex.pl/en/artykuly/%s.html"' % stem, pl)
+            self.assertTrue((ROOT / "assets" / "img" / "og" / ("artykul-%s-en.png" % stem)).is_file(),
+                            stem + ": brak obrazka podglądu, uruchom python3 zrodla/og/zbuduj.py")
+            wpis = [a for a in lista if a.get("link") == "artykuly/%s.html" % stem]
+            self.assertTrue(wpis and wpis[0].get("link_en") == "en/artykuly/%s.html" % stem,
+                            stem + ": dopisz pole link_en w data/artykuly.json")
+            self.assertNotIn("\u2014", en)
+
+
 if __name__ == "__main__":
     unittest.main()

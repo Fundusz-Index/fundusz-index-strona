@@ -5,7 +5,12 @@
   var DZIALY = ['Wszystkie', 'Przegląd tygodnia', 'Analiza rynkowa', 'Profit Journal', 'Edukacja', 'Z życia funduszu'];
   var stan = 'Wszystkie', wszystkie = [];
 
-  function adres(a) { return !a.link ? '#' : (/^https?:/.test(a.link) ? a.link : FI.base + a.link); }
+  /* Na stronie angielskiej link prowadzi do tłumaczenia (pole link_en), jeśli artykuł je ma. */
+  function poAng(a) { return FI.lang === 'en' && !!a.link_en; }
+  function adres(a) {
+    var l = poAng(a) ? a.link_en : a.link;
+    return !l ? '#' : (/^https?:/.test(l) ? l : FI.base + l);
+  }
 
   function rysuj() {
     document.getElementById('dzialy').innerHTML = DZIALY.map(function (d) {
@@ -25,7 +30,7 @@
       '<h2 style="font-size:30px;line-height:1.2"><a href="' + esc(adres(a)) + '" style="text-decoration:none">' + esc(FI.t(a.tytul)) + '</a></h2>' +
       '<p style="color:var(--inv-muted)">' + esc(FI.t(a.wstep || '')) + '</p>' +
       '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px"><span class="small muted">' + esc(a.autor || '') + '</span>' +
-      (a.link ? '<a href="' + esc(adres(a)) + '" style="font-weight:700;padding:10px 0">' + esc(FI.t('Czytaj artykuł')) + '</a>' : '') + '</div>';
+      (a.link ? '<a href="' + esc(adres(a)) + '" style="font-weight:700;padding:10px 0">' + esc(poAng(a) ? FI.t('Czytaj artykuł: wersja angielska') : FI.t('Czytaj artykuł')) + '</a>' : '') + '</div>';
     box.innerHTML = lista.slice(1).map(function (x) {
       return '<li><div><span class="label">' + esc(FI.t(x.dzial)) + '</span><br><span class="tiny muted">' + FI.data(x.data) + '</span></div>' +
         '<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><a href="' + esc(adres(x)) + '">' + esc(FI.t(x.tytul)) + '</a>' +
