@@ -19,6 +19,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/artykuly.html"/>
   </url>
   <url>
+    <loc>https://fundusz.knrkindex.pl/linki.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/linki.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/linki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/linki.html"/>
+  </url>
+  <url>
     <loc>https://fundusz.knrkindex.pl/nota-prawna.html</loc>
   </url>
   <url>
@@ -83,6 +89,12 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/artykuly.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/artykuly.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/artykuly.html"/>
+  </url>
+  <url>
+    <loc>https://fundusz.knrkindex.pl/en/linki.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/linki.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/linki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/linki.html"/>
   </url>
   <url>
     <loc>https://fundusz.knrkindex.pl/en/o-funduszu.html</loc>

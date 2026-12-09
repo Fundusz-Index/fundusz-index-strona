@@ -128,6 +128,7 @@ Pól w nawiasach kwadratowych, np. `[data]`, nie wolno zostawić na stronie. Kon
 | --- | --- |
 | `index.html`, `portfel.html`, `analizy.html`, `artykuly.html`, `o-funduszu.html` | Strony po polsku |
 | `analizy/*.html` | Strony pojedynczych analiz |
+| `linki.html` | Strona z linkami do bio w mediach społecznościowych, adres `fundusz.knrkindex.pl/linki` |
 | `en/` | Wersja angielska, generowana skryptem. Nie edytuj ręcznie |
 | `data/` | Wszystkie dane, które zarząd edytuje |
 | `pliki/` | Raporty PDF i oferta dla partnerów |

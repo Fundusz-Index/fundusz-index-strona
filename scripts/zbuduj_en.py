@@ -22,7 +22,7 @@ import wersje
 
 REPO = Path(__file__).resolve().parents[1]
 SLOWNIK = REPO / "i18n" / "en.json"
-STRONY = ["index.html", "portfel.html", "analizy.html", "artykuly.html", "o-funduszu.html"]
+STRONY = ["index.html", "portfel.html", "analizy.html", "artykuly.html", "o-funduszu.html", "linki.html"]
 ATRYBUTY = ("aria-label", "alt", "title", "placeholder")
 META = ('name="description"', 'property="og:title"', 'property="og:description"', 'name="twitter:title"')
 ZNACZNIK = re.compile(r"(<!--[\s\S]*?-->|<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>)")
