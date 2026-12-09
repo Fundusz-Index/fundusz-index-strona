@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var FI = window.FI, esc = FI.esc;
-  var DZIALY = ['Wszystkie', 'Przegląd tygodnia', 'Profit Journal', 'Edukacja', 'Z życia funduszu'];
+  var DZIALY = ['Wszystkie', 'Przegląd tygodnia', 'Analiza rynkowa', 'Profit Journal', 'Edukacja', 'Z życia funduszu'];
   var stan = 'Wszystkie', wszystkie = [];
 
   function adres(a) { return !a.link ? '#' : (/^https?:/.test(a.link) ? a.link : FI.base + a.link); }
