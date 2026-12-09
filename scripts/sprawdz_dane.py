@@ -30,8 +30,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DZIALY = {"Przegląd tygodnia", "Analiza rynkowa", "Profit Journal", "Edukacja", "Z życia funduszu"}
-# Przypis w artykule: <a class="ref" href="#zrodlo-1" …>[1]</a>. To nie pole do uzupełnienia, o ile źródło jest na stronie.
-PRZYPIS = re.compile(r'<a class="ref" href="#(zrodlo-(\d+))"[^>]*>\[\2\]</a>')
 NAWIAS = re.compile(r"\[[^\]\n]{1,60}\]")
 
 
@@ -260,7 +258,6 @@ def sprawdz_strony(r):
             if cel and not (plik.parent / cel).resolve().exists():
                 r.blad(f"{wzgl}, wiersz {wiersz}", f"link '{link}' prowadzi do pliku, którego nie ma")
         for nr, linia in enumerate(tekst.splitlines(), start=1):
-            linia = PRZYPIS.sub(lambda m: " " if f'id="{m.group(1)}"' in tekst else m.group(0), linia)
             for m in NAWIAS.finditer(re.sub(r"<[^>]+>", " ", linia)):
                 r.uwaga(f"{wzgl}, wiersz {nr}", f"do uzupełnienia: {m.group(0)}")
     for nazwa in ("spolki.json", "analizy.json", "artykuly.json"):

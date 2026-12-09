@@ -220,10 +220,8 @@ Narożniki lekko zaokrąglone: 6 px dla przycisków i przełączników, 8 px dla
 ### Wykres wyceny
 - Poziome pasy w granatach serii pokazują przedziały z każdej metody. Żółty romb oznacza kurs z dnia raportu. Bez ceny docelowej.
 
-### Artykuł: cytat, przypisy, źródła
+### Artykuł: cytat
 - Cytat (`blockquote`): tekst 19 px, z lewej linia 3 px w `--s1` (jak blok kursu), pod spodem podpis 14 px w `--muted`.
-- Przypis `[1]` (`.ref`): mniejszy, w `--muted`, min. 12 px, prowadzi do pozycji na liście źródeł.
-- Źródła (`.art-src`): numerowana lista linków 15 px na końcu artykułu.
 
 ### Ruch
 - Nagłówek strony głównej wchodzi raz przy wczytaniu: elementy po kolei, 520 ms, przesunięcie 12 px.
