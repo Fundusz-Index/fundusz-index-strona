@@ -1,41 +1,41 @@
 {
- "zaktualizowano": "2026-12-08T23:27+00:00",
- "stan_na": "2026-12-08",
+ "zaktualizowano": "2026-12-09T23:34+00:00",
+ "stan_na": "2026-12-09",
  "kapital_startowy_pln": 100000.0,
  "data_startu": "2026-01-13",
  "benchmark": "S&P 500",
- "kurs_usdpln": 4.0913,
+ "kurs_usdpln": 4.0958,
  "podsumowanie": {
-  "wartosc_pln": 115261.07,
-  "gotowka_pln": 53068.62,
-  "gotowka_waga": 46.04,
-  "zwrot_od_startu": 15.26,
-  "benchmark_od_startu": 18.16,
-  "zmiana_dzienna": 0.04,
-  "benchmark_zmiana_dzienna": 0.48,
+  "wartosc_pln": 115597.73,
+  "gotowka_pln": 53135.63,
+  "gotowka_waga": 45.97,
+  "zwrot_od_startu": 15.6,
+  "benchmark_od_startu": 18.31,
+  "zmiana_dzienna": 0.29,
+  "benchmark_zmiana_dzienna": 0.01,
   "liczba_pozycji": 4
  },
  "okresy": {
   "1M": {
-   "f": 6.89,
-   "b": 2.36
+   "f": 6.26,
+   "b": 0.45
   },
   "3M": {
-   "f": 5.95,
-   "b": 4.1
+   "f": 6.84,
+   "b": 4.9
   },
   "6M": {
-   "f": 8.77,
-   "b": 9.61
+   "f": 9.59,
+   "b": 11.26
   },
   "YTD": {
-   "f": 15.26,
-   "b": 18.16
+   "f": 15.6,
+   "b": 18.31
   },
   "1R": null,
   "start": {
-   "f": 15.26,
-   "b": 18.16
+   "f": 15.6,
+   "b": 18.31
   }
  },
  "pozycje": [
@@ -48,12 +48,12 @@
    "raport": "pliki/analizy/fundusz-index-cvx-2026-10.pdf",
    "autorzy": "Mikołaj Bujacz, Hubert Kamiński, Kacper Ziętek",
    "liczba_akcji": 23.464,
-   "kurs_usd": 212.45,
-   "wartosc_pln": 20394.87,
+   "kurs_usd": 212.37,
+   "wartosc_pln": 20409.62,
    "koszt_pln": 16000.0,
-   "waga": 17.69,
-   "zwrot": 27.47,
-   "zmiana_dzienna": 0.2
+   "waga": 17.66,
+   "zwrot": 27.56,
+   "zmiana_dzienna": -0.04
   },
   {
    "ticker": "WMB",
@@ -64,12 +64,12 @@
    "raport": "pliki/analizy/fundusz-index-wmb-2026-10.pdf",
    "autorzy": "Szymon Jakubowski, Wojciech Łopatecki, Mikołaj Małek",
    "liczba_akcji": 57.0172,
-   "kurs_usd": 73.53,
-   "wartosc_pln": 17152.67,
+   "kurs_usd": 73.34,
+   "wartosc_pln": 17127.16,
    "koszt_pln": 15000.0,
-   "waga": 14.88,
-   "zwrot": 14.35,
-   "zmiana_dzienna": 1.29
+   "waga": 14.82,
+   "zwrot": 14.18,
+   "zmiana_dzienna": -0.26
   },
   {
    "ticker": "GOOGL",
@@ -80,12 +80,12 @@
    "raport": "pliki/analizy/fundusz-index-googl-2026-10.pdf",
    "autorzy": "Filip Timofiejczuk, Paweł Osiński, Jakub Kochański",
    "liczba_akcji": 10.8054,
-   "kurs_usd": 284.55,
-   "wartosc_pln": 12579.45,
+   "kurs_usd": 282.54,
+   "wartosc_pln": 12504.33,
    "koszt_pln": 13000.0,
-   "waga": 10.91,
-   "zwrot": -3.23,
-   "zmiana_dzienna": -1.11
+   "waga": 10.82,
+   "zwrot": -3.81,
+   "zmiana_dzienna": -0.71
   },
   {
    "ticker": "EME",
@@ -96,12 +96,12 @@
    "raport": "pliki/analizy/fundusz-index-eme-2026-10.pdf",
    "autorzy": "Michał Bożek, Krzysztof Paś",
    "liczba_akcji": 4.5463,
-   "kurs_usd": 648.67,
-   "wartosc_pln": 12065.46,
+   "kurs_usd": 667.05,
+   "wartosc_pln": 12420.98,
    "koszt_pln": 11000.0,
-   "waga": 10.47,
-   "zwrot": 9.69,
-   "zmiana_dzienna": -0.47
+   "waga": 10.75,
+   "zwrot": 12.92,
+   "zmiana_dzienna": 2.83
   }
  ],
  "gotowka": {
@@ -109,15 +109,15 @@
   "nazwa": "iShares $ Treasury Bond 0-1yr UCITS ETF",
   "opis": "obligacje skarbowe USA do roku",
   "jednostki": 105.5418,
-  "kurs_usd": 122.9,
-  "zmiana_dzienna": 0.0
+  "kurs_usd": 122.92,
+  "zmiana_dzienna": 0.02
  },
  "obserwowane": [
   {
    "ticker": "AMD",
    "nazwa": "Advanced Micro Devices",
-   "kurs_usd": 418.96,
-   "zmiana_dzienna": -2.27
+   "kurs_usd": 437.85,
+   "zmiana_dzienna": 4.51
   }
  ],
  "transakcje": [
@@ -2546,6 +2546,17 @@
     "EME": 10.5,
     "GOOGL": 10.9,
     "WMB": 14.9,
+    "CVX": 17.7
+   }
+  },
+  {
+   "d": "2026-12-09",
+   "f": 115597.73,
+   "b": 118308.16,
+   "w": {
+    "EME": 10.7,
+    "GOOGL": 10.8,
+    "WMB": 14.8,
     "CVX": 17.7
    }
   }
