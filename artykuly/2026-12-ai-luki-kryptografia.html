@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Czy wykrycie luk w zabezpieczeniach przez modele AI powinno budzić powód do obaw? · Artykuły · Fundusz Index</title>
+<meta name="description" content="W listopadzie sieć obiegła plotka, że laboratorium AI złamało RSA-2048. Badania dotyczyły jednak kryptografii postkwantowej, nie RSA. Co naprawdę się zmieniło i dlaczego wykryta luka to jeszcze nie powód do paniki?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fundusz Index">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Czy wykrycie luk w zabezpieczeniach przez modele AI powinno budzić powód do obaw?">
+<meta property="og:description" content="W listopadzie sieć obiegła plotka, że laboratorium AI złamało RSA-2048. Badania dotyczyły jednak kryptografii postkwantowej, nie RSA. Co naprawdę się zmieniło i dlaczego wykryta luka to jeszcze nie powód do paniki?">
+<meta property="og:url" content="https://fundusz.knrkindex.pl/artykuly/2026-12-ai-luki-kryptografia.html">
+<link rel="canonical" href="https://fundusz.knrkindex.pl/artykuly/2026-12-ai-luki-kryptografia.html">
+<link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/artykuly/2026-12-ai-luki-kryptografia.html">
+<link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/artykuly/2026-12-ai-luki-kryptografia.html">
+<link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/artykuly/2026-12-ai-luki-kryptografia.html">
+<meta property="og:image" content="https://fundusz.knrkindex.pl/assets/img/og/artykul-2026-12-ai-luki-kryptografia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:author" content="Paweł Osiński">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=42c502e4">
+<script src="../assets/js/motyw.js?v=fbb82206" defer></script>
+<script src="../assets/js/wspolne.js?v=97ef463a" defer></script>
+<script src="../assets/js/dokumenty.js?v=1779b7c8" defer></script>
+</head>
+<body data-base="../">
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="../index.html" aria-label="Fundusz Index, strona główna"><svg viewBox="0 0 1113.91 256" aria-hidden="true"><use href="../assets/img/ikony.svg#logo"></use></svg></a>
+<nav class="nav" aria-label="Menu główne">
+<a href="../index.html">Start</a>
+<a href="../portfel.html">Portfel</a>
+<a href="../analizy.html">Analizy</a>
+<a href="../artykuly.html" aria-current="page">Artykuły</a>
+<a href="../o-funduszu.html">O funduszu</a>
+</nav>
+<div class="header-tools"><a class="lang-switch" href="../en/artykuly/2026-12-ai-luki-kryptografia.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn btn-primary" href="../o-funduszu.html#kontakt">Kontakt</a></div>
+</div>
+</header>
+
+<main id="tresc" class="wrap legal-page">
+<header class="art-head">
+<nav aria-label="Ścieżka" class="small muted"><a href="../artykuly.html">Artykuły</a> / Edukacja</nav>
+<h1>Czy wykrycie luk w zabezpieczeniach przez modele AI powinno budzić powód do obaw?</h1>
+<p class="lead">W listopadzie sieć obiegła plotka, że laboratorium AI złamało RSA-2048. Badania dotyczyły jednak kryptografii postkwantowej, nie RSA. Co naprawdę się zmieniło i dlaczego wykryta luka to jeszcze nie powód do paniki?</p>
+<dl class="doc-facts">
+<div><dt>Autor</dt><dd>Paweł Osiński</dd></div>
+<div><dt>Opublikowano</dt><dd>14.12.2026</dd></div>
+<div><dt>Czas czytania</dt><dd>ok. 6 minut</dd></div>
+</dl>
+</header>
+
+<div class="legal">
+<nav class="legal-toc" aria-label="W tym artykule">
+<p class="label">W tym artykule</p>
+<ol>
+<li><a href="#od-czego-sie-zaczelo">Od czego się zaczęło?</a></li>
+<li><a href="#obecne-zabezpieczenia-a-komputery-kwantowe">Obecne zabezpieczenia a komputery kwantowe</a></li>
+<li><a href="#jaka-role-w-tym-wszystkim-odgrywa-ai">Jaką rolę w tym wszystkim odgrywa AI?</a></li>
+<li><a href="#plotka-o-zlamaniu-rsa-a-rzeczywistosc">Plotka o „złamaniu RSA” a rzeczywistość</a></li>
+<li><a href="#przyszlosc-cyberbezpieczenstwa">Przyszłość cyberbezpieczeństwa</a></li>
+<li><a href="#co-jest-prawdziwym-niebezpieczenstwem">Co jest prawdziwym niebezpieczeństwem?</a></li>
+<li><a href="#podwojna-rola-nowych-technologii">Podwójna rola nowych technologii</a></li>
+<li><a href="#czy-jest-wiec-czego-sie-obawiac">Czy jest więc czego się obawiać?</a></li>
+</ol>
+</nav>
+
+<article class="art-body">
+<h2 id="od-czego-sie-zaczelo">Od czego się zaczęło?</h2>
+<p>Od połowy lat 70. XX wieku bezpieczeństwo cyfrowe opierało się na skomplikowanych i złożonych zagadnieniach matematycznych. Próba ich rozwiązania, przy wykorzystaniu tradycyjnych superkomputerów, bez znajomości klucza, zajmuje więcej czasu niż wynosi wiek wszechświata. Jest to więc na tyle skomplikowane i czasochłonne, że tradycyjne złamanie zabezpieczenia metodą matematyczną, nie jest opłacalne. Dlatego aktualnie wykorzystuje się do tego inne metody, które skupiają się na wykorzystywaniu błędów ludzkich, jak na przykład phishing, zamiast próbować rozwiązywać praktycznie niemożliwy do złamania algorytm.</p>
+<p>Jednak dziś ten fundament zabezpieczeń cyfrowych jest często podważany przez najnowsze technologie, takie jak AI i komputery kwantowe, które są znacznie mocniejsze niż w momencie tworzenia aktualnych metod szyfrowania.</p>
+<h2 id="obecne-zabezpieczenia-a-komputery-kwantowe">Obecne zabezpieczenia a komputery kwantowe</h2>
+<p>Współczesny internet, od bankowości i podpisów cyfrowych po bezpieczne kanały TLS i wymianę kluczy, w dużej mierze opiera się na kryptografii asymetrycznej (np. RSA, ECC czy Diffie-Hellman). Jej bezpieczeństwo wynika z trudności rozkładu dużych liczb na czynniki pierwsze lub rozwiązywania problemu logarytmu dyskretnego na maszynach klasycznych.</p>
+<p>Za rozwiązanie często podaje się przejście na dłuższe klucze, na przykład AES-256 zamiast AES-128 lub RSA z 2048 do 4096 bitów. Przywraca to wysoki margines bezpieczeństwa, jednak problem polega na tym, że uzgodnienie klucza sesyjnego między stronami często nadal bazuje na mechanizmach wrażliwych na atak kwantowy.</p>
+<p>Komputery kwantowe działają na kubitach wykorzystujących zjawiska superpozycji i splątania kwantowego. Nie zastępują one komputerów klasycznych we wszystkich zadaniach, ale w określonych problemach zmieniają klasę złożoności. Do bardziej znanych tego typu możliwości należą:</p>
+<p>Algorytm Shora - pozwala w czasie wielomianowym rozkładać duże liczby na czynniki pierwsze oraz liczyć logarytmy dyskretne. Dla odpowiednio dużej, odpornej na błędy maszyny kwantowej, oznacza to podważenie bezpieczeństwa RSA oraz kryptografii krzywych eliptycznych.</p>
+<p>Algorytm Grovera - przyspiesza przeszukiwanie nieuporządkowanych przestrzeni, co w praktyce zmniejsza efektywną długość klucza w szyfrach symetrycznych (np. AES) mniej więcej o połowę.</p>
+<h2 id="jaka-role-w-tym-wszystkim-odgrywa-ai">Jaką rolę w tym wszystkim odgrywa AI?</h2>
+<p>Ostatnie miesiące pokazały, że dyskusja o bezpieczeństwie kryptograficznym nabrała tempa nie tylko ze względu na fizykę kwantową, ale również dzięki postępom modeli AI w rozumowaniu matematycznym i analizie strukturalnej.</p>
+<p>W komunikacie z początku grudnia 2026 roku agencje bezpieczeństwa (m.in. NSA) oraz przedstawiciele branży technologicznej zwrócili uwagę na przyspieszenie prac nad kryptografią postkwantową w związku z rozwojem AI. Jednocześnie analizy i oświadczenia laboratoriów AI podkreślają ważne rozróżnienie: odkrycia matematyczne lub wsparcie AI w analizie konkretnych schematów nie oznaczają natychmiastowego złamania RSA-2048 ani obalenia standardów NIST.</p>
+<p>Z perspektywy badawczej AI działa przede wszystkim jako mnożnik wydajności w eksploracji przestrzeni hipotez, formalizacji dowodów i kryptoanalizie. Może pomagać badaczom szybciej testować słabości w nowych lub nieoptymalnie zaimplementowanych schematach, wykrywać subtelne luki w protokołach czy wspierać audyt kodu kryptograficznego, ale samo „rozumowanie” modelu nie zastępuje fizycznej mocy obliczeniowej wymaganej do ataków siłowych czy kwantowych.</p>
+<h2 id="plotka-o-zlamaniu-rsa-a-rzeczywistosc">Plotka o „złamaniu RSA” a rzeczywistość</h2>
+<p>W drugiej połowie listopada 2026 roku w serwisie X pojawiły się wpisy (m.in. inżyniera AI Franza Bruckhoffa oraz Elona Muska), które wywołały falę spekulacji, jakoby jedno z czołowych laboratoriów sztucznej inteligencji złamało 2048-bitowy algorytm RSA. Wiadomość ta wyglądała jak zapowiedź cyfrowej apokalipsy, w końcu RSA jest od lat powszechnie wykorzystywana w wielu narzędziach cyfrowych, z których korzystamy na co dzień.</p>
+<p>Jak jednak wyjaśnili eksperci Zakładu Kryptologii NASK (prof. Mirosław Kutyłowski, Oliwer Sobolewski, Gabriel Wechta i Adrian Cinal), doszło do klasycznego efektu „głuchego telefonu” i połączenia niezależnych faktów w jedną sensacyjną narrację. Wyniki ogłoszone przez firmę Anthropic nie dotyczyły rozkładów dużych liczb całkowitych ani złamania RSA-2048, lecz algorytmu kwantowego wymierzonego w wybrane warianty problemów kratowych.</p>
+<p>Paradoks tej sytuacji polega na tym, że to nie klasyczny fundament internetu (RSA) został w tym badaniu naruszony, lecz struktury matematyczne, na których opiera się nowa generacja zabezpieczeń, czyli kryptografia postkwantowa (PQC). Jednocześnie, jak wskazuje oświadczenie niezależnego konsorcjum kryptologów CIRG oraz komentarze ekspertów NASK, moc obliczeniowa komputera kwantowego potrzebna do przeprowadzenia takiego ataku byłaby astronomicznie wielka, a pełnoskalowe komputery kwantowe zdolne do realizacji tego typu obliczeń wciąż jeszcze nie istnieją.</p>
+<h2 id="przyszlosc-cyberbezpieczenstwa">Przyszłość cyberbezpieczeństwa</h2>
+<p>Odpowiedzią na zagrożenia ze strony komputerów kwantowych jest kryptografia postkwantowa (PQC). Algorytmy zaprojektowane są w taki sposób, aby działać na klasycznym sprzęcie, a jednocześnie opierać się na problemach matematycznych uznawanych za trudne zarówno dla maszyn klasycznych, jak i kwantowych.</p>
+<p>Technologia ta jest prężnie rozwijana przez gigantów technologicznych oraz agencje rządowe i jest już wprowadzana do użytku na dwa różne sposoby:</p>
+<p>Podejście hybrydowe, stosowane już domyślnie np. w przeglądarkach Chrome i Firefox oraz zalecane przez niemiecki urząd BSI, łączy algorytm klasyczny z postkwantowym. W tym wariancie nawet jeśli nowy schemat okaże się wadliwy, komunikację nadal chroni sprawdzony algorytm klasyczny (i odwrotnie).</p>
+<p>Podejście czysto postkwantowe, które jest zalecane przez amerykańską agencję NSA, zakłada rezygnację z warstwy klasycznej na rzecz samych algorytmów PQC, co w świetle doniesień o badaniach nad kratami budzi wśród części ekspertów uzasadniony niepokój, spowodowany między innymi ostatnimi wiadomościami od firm tworzących modele AI.</p>
+<h2 id="co-jest-prawdziwym-niebezpieczenstwem">Co jest prawdziwym niebezpieczeństwem?</h2>
+<p>W praktyce największym wyzwaniem nie jest sam wybór algorytmu, lecz migracja rozproszonych systemów. Wiele urządzeń i usług działa przez lata, a algorytmy szyfrujące bywają zaszyte głęboko w bibliotekach, protokołach sieciowych czy firmware. Dlatego eksperci podkreślają znaczenie zwinności kryptograficznej (crypto-agility). Takiej architektury oprogramowania i infrastruktury, która pozwala podmieniać algorytmy i parametry szybko i bezpiecznie bez przepisywania całych systemów od zera.</p>
+<p>Drugim problemem jest dyskusja po publikacji wyników Anthropic, która poruszyła fundamentalny PQC. Wiele algorytmów postkwantowych opiera się na relatywnie młodych, znacznie krócej badanych problemach matematycznych niż kilkudziesięcioletnie RSA. Jak zauważają kryptografowie z NASK, obawy środowiska dotyczyły właśnie tego, że w strukturach kratowych mogą kryć się jeszcze nieodkryte skróty obliczeniowe.</p>
+<p>Co istotne, zagrożenie ma charakter nie tylko przyszły, ale i teraźniejszy za sprawą strategii „zbieraj teraz, odszyfruj później” (harvest now, decrypt later). Podmioty kontrolujące ruch sieciowy mogą już dziś przechwytywać i archiwizować zaszyfrowane pakiety danych po to, by odszyfrować je za kilka lub kilkanaście lat, gdy dysponować będą odpowiednim sprzętem. Dlatego rządy i instytucje (m.in. w USA oraz w Unii Europejskiej) przyspieszają plany migracji do algorytmów postkwantowych.</p>
+<h2 id="podwojna-rola-nowych-technologii">Podwójna rola nowych technologii</h2>
+<p>Jak podsumowuje prof. Stefan Dziembowski, sytuacja przypomina przysłowie „na dwoje babka wróżyła”. Z jednej strony zaawansowane modele AI mogą wspierać kryptoanalityków w przeszukiwaniu przestrzeni hipotez, znajdowaniu subtelnych błędów w protokołach czy przyspieszaniu prac nad atakami na młode konstrukcje matematyczne. Z drugiej strony te same narzędzia pomagają badaczom projektować nowe schematy, formalnie weryfikować dowody bezpieczeństwa i odkrywać problemy o lepiej udowodnionej trudności obliczeniowej, jeszcze bardziej uodparniając systemy zabezpieczeń.</p>
+<p>Firma Anthropic we wspólnym oświadczeniu z OpenAI informuje, że aktualnie testują możliwości kryptograficzne swoich modeli, aby dowiedzieć się co potrafią zanim zostaną udostępnione do publicznego użytku, ponieważ wczesne wykrywanie luk daje czas obrońcom na działanie.</p>
+<h2 id="czy-jest-wiec-czego-sie-obawiac">Czy jest więc czego się obawiać?</h2>
+<p>Cyberbezpieczeństwo nie polega na znalezieniu algorytmu nie do złamania, lecz na zwinności kryptograficznej, czyli projektowaniu systemów tak, aby wymiana algorytmów, certyfikatów i bibliotek była rutynową operacją, a nie wieloletnim problemem infrastrukturalnym.</p>
+<p>Systemy zabezpieczeń stają się silniejsze z każdą kolejną próbą ich złamania, a informacje o wykrytych błędach nie powinny budzić w nas tak wielkiego niepokoju, ponieważ jest to naturalny proces ochrony przed prawdziwym niebezpieczeństwem przez osoby, które nie będą miały dobrych zamiarów. Przecież nowe aktualizacje zabezpieczeń na naszych urządzeniach mobilnych i komputerach osobistych pojawiają się regularnie i nie wzbudzają niepokoju. Są standardową procedurą, o której mamy informacje podczas wyłączania urządzenia lub wykonywaną często w momencie, kiedy odkładamy urządzenie na czas snu i nawet nie jesteśmy świadomi tego, że dana aktualizacja miała miejsce.</p>
+<p class="note">Artykuł wyraża poglądy autora, ma charakter edukacyjny i nie jest poradą inwestycyjną. Zob. <a href="../nota-prawna.html">Nota prawna</a>.</p>
+<p><a href="../artykuly.html" style="font-weight:700">Wszystkie artykuły</a></p>
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<strong>Fundusz Index · Koło Naukowe Rynku Kapitałowego INDEX, Uniwersytet Ekonomiczny w Krakowie</strong>
+<p>Fundusz Index to edukacyjny projekt studentów prowadzony przez Fundację Index (KRS 0001137760). Nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27 maja 2004 r. o funduszach inwestycyjnych, nie zbiera pieniędzy na inwestycje i nie prowadzi działalności maklerskiej. Portfel jest wirtualny. Analizy wyrażają poglądy autorów i nie są poradą inwestycyjną.</p>
+<p class="legal-links"><a href="../o-funduszu.html#kontakt">Kontakt</a><a href="../nota-prawna.html">Nota prawna</a><a href="../polityka-prywatnosci.html">Polityka prywatności</a><a href="../regulamin-newslettera.html">Regulamin newslettera</a><a href="https://www.linkedin.com/company/index-fund">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61596838176629">Facebook</a><a href="https://www.instagram.com/fundusz.index/">Instagram</a><a href="https://www.tiktok.com/@funduszindex">TikTok</a></p>
+</div>
+</footer>
+</body>
+</html>

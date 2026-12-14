@@ -1,5 +1,14 @@
 [
   {
+    "dzial": "Edukacja",
+    "data": "2026-12-14",
+    "tytul": "Czy wykrycie luk w zabezpieczeniach przez modele AI powinno budzić powód do obaw?",
+    "wstep": "W listopadzie sieć obiegła plotka, że laboratorium AI złamało RSA-2048. Badania dotyczyły jednak kryptografii postkwantowej, nie RSA. Co naprawdę się zmieniło i dlaczego wykryta luka to jeszcze nie powód do paniki?",
+    "autor": "Paweł Osiński",
+    "link": "artykuly/2026-12-ai-luki-kryptografia.html",
+    "link_en": "en/artykuly/2026-12-ai-luki-kryptografia.html"
+  },
+  {
     "dzial": "Analiza rynkowa",
     "data": "2026-12-09",
     "tytul": "AI na kredyt. JPMorgan prognozuje 450 mld USD emisji obligacji w 2027 roku",
