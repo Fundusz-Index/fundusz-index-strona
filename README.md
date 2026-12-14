@@ -80,7 +80,7 @@ Podgląd przed pushem: `python3 -m http.server 8000` w folderze strony i otwórz
 | --- | --- | --- |
 | Kupno lub sprzedaż spółki | Wiersz w `data/transakcje.csv` | Nowa spółka musi mieć wpis w `data/spolki.json`. Wyniki przeliczą się w nocy; żeby od razu: Actions → „Aktualizacja danych portfela” → Run workflow. Uzasadnienie trafia do dziennika decyzji, więc napisz je porządnie |
 | Nowa analiza | Strona w `analizy/` (kopia innej, np. `analizy/wmb.html`), PDF w `pliki/analizy/`, karta w `data/analizy.json`, obrazek podglądu linku (`zrodla/og/zbuduj.py`), tłumaczenia w `i18n/en.json` | Sekcja ujawnień musi mieć autorów i datę pierwszej publikacji. Na stronach HTML bez ocen „kupuj/trzymaj” i cen docelowych; w PDF-ie zostają. Najprościej z Claude |
-| Artykuł | Wpis w `data/artykuly.json` | Działy: Przegląd tygodnia, Analiza rynkowa, Profit Journal, Edukacja, Z życia funduszu. Autor zawsze podany |
+| Artykuł | Wpis w `data/artykuly.json` | Działy: Przegląd tygodnia, Analiza rynkowa, Edukacja, Z życia funduszu. Autor zawsze podany |
 | Ogłoszenie na stronie głównej | `data/ogloszenie.json` | `"pokaz": true` włącza pasek, `false` wyłącza. Pole `"do": "RRRR-MM-DD"` to ostatni dzień wyświetlania: po nim pasek znika sam. Link zewnętrzny otwiera się w nowej karcie |
 | Kalendarz | `data/kalendarz.json` | Wyniki spółek z portfela, walne, spotkania funduszu. Minione wydarzenia znikają same. `"szacunek": true` dla terminów, których spółka jeszcze nie potwierdziła |
 | Zarząd, analitycy, kontakt | `o-funduszu.html` + `i18n/en.json` | Nazwiska i zdjęcia tylko za zgodą osoby |
@@ -92,7 +92,7 @@ Podgląd przed pushem: `python3 -m http.server 8000` w folderze strony i otwórz
 - **`transakcje.csv`**: kolumny `data` (RRRR-MM-DD), `typ` (`kupno` albo `sprzedaz`), `ticker`, `kwota_pln` albo `liczba_akcji`, `uzasadnienie`. Jeśli podasz tylko kwotę, skrypt sam policzy liczbę akcji po kursie zamknięcia z dnia transakcji. Uzasadnienie z przecinkami w cudzysłowie.
 - **`spolki.json`**: nazwa, symbol w Stooq (np. `googl.us`), sektor, link do analizy, raport PDF, autorzy.
 - **`analizy.json`**: karty na stronie Analizy. `link` prowadzi do strony analizy, `raport` daje przycisk „Pobierz raport (PDF)”. Nazwa PDF-a: `fundusz-index-<ticker>-RRRR-MM.pdf`.
-- **`artykuly.json`**: `{ "dzial": "Profit Journal", "data": "2026-11-20", "tytul": "…", "wstep": "Dwa zdania.", "autor": "Imię Nazwisko", "link": "https://…" }`. Pole `link` to adres zewnętrzny albo nasza strona artykułu, np. `artykuly/2026-11-ropa-ormuz-gaz.html`. Pole `link_en` to adres angielskiej wersji artykułu (`en/artykuly/…html`), jeśli jest. Pełny artykuł na stronie najłatwiej dodać z Claude: wyślij plik Word autora, a Claude zbuduje stronę po polsku i po angielsku według wzoru, przerysuje wykresy i pokaże podgląd.
+- **`artykuly.json`**: `{ "dzial": "Edukacja", "data": "2026-11-20", "tytul": "…", "wstep": "Dwa zdania.", "autor": "Imię Nazwisko", "link": "https://…" }`. Pole `link` to adres zewnętrzny albo nasza strona artykułu, np. `artykuly/2026-11-ropa-ormuz-gaz.html`. Pole `link_en` to adres angielskiej wersji artykułu (`en/artykuly/…html`), jeśli jest. Pełny artykuł na stronie najłatwiej dodać z Claude: wyślij plik Word autora, a Claude zbuduje stronę po polsku i po angielsku według wzoru, przerysuje wykresy i pokaże podgląd.
 - **`ogloszenie.json`**, **`kalendarz.json`**, **`ustawienia.json`**: jak w tabeli wyżej.
 - **`portfolio.json`**: liczony automatycznie, nie edytuj ręcznie.
 

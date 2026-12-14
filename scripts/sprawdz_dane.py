@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-DZIALY = {"Przegląd tygodnia", "Analiza rynkowa", "Profit Journal", "Edukacja", "Z życia funduszu"}
+DZIALY = {"Przegląd tygodnia", "Analiza rynkowa", "Edukacja", "Z życia funduszu"}
 NAWIAS = re.compile(r"\[[^\]\n]{1,60}\]")
 
 

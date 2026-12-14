@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var FI = window.FI, esc = FI.esc;
-  var DZIALY = ['Wszystkie', 'Przegląd tygodnia', 'Analiza rynkowa', 'Profit Journal', 'Edukacja', 'Z życia funduszu'];
+  var DZIALY = ['Wszystkie', 'Przegląd tygodnia', 'Analiza rynkowa', 'Edukacja', 'Z życia funduszu'];
   var stan = 'Wszystkie', wszystkie = [];
 
   /* Na stronie angielskiej link prowadzi do tłumaczenia (pole link_en), jeśli artykuł je ma. */
