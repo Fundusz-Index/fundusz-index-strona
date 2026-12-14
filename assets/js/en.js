@@ -9,7 +9,7 @@ window.FI_EN = {
 "185 osób": "185 people",
 "1R": "1Y",
 "25+ lat": "25+ years",
-"26 osób": "26 people",
+"27 osób": "27 people",
 "3 miesiące": "3 months",
 "6 miesięcy": "6 months",
 "60+ opracowań": "60+ studies",
