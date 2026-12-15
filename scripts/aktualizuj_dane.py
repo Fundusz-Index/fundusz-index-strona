@@ -219,7 +219,7 @@ def dane_demo(spolki, benchmark_symbol, od, do, etf_symbol=None):
     dni = [od + dt.timedelta(days=i) for i in range((do - od).days + 1)]
     dni_sesji = [d for d in dni if d.weekday() < 5]
     kursy = {}
-    start = {"googl.us": 250.0, "cvx.us": 155.0, "wmb.us": 70.0, "eme.us": 640.0, "amd.us": 230.0}
+    start = {"googl.us": 250.0, "cvx.us": 155.0, "wmb.us": 70.0, "eme.us": 640.0, "amd.us": 230.0, "fslr.us": 150.0}
     rynek = [rnd.gauss(0, 0.0095) for _ in dni_sesji]
     for s in spolki:
         sym = s["stooq"]

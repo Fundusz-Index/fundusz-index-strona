@@ -144,7 +144,7 @@ class TestPortfel(unittest.TestCase):
 
     def test_plik_transakcji(self):
         t = A.wczytaj_transakcje()
-        self.assertEqual(len(t), 4)
+        self.assertEqual(len(t), 5)
         self.assertEqual([x["data"] for x in t], sorted(x["data"] for x in t))
         self.assertLessEqual(sum(x["kwota_pln"] for x in t), 100000)
 

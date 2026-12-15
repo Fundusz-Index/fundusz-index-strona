@@ -102,6 +102,19 @@ footer .nr { position: absolute; right: 0; top: 2mm; color: #111; font-weight: 7
 }
 
 
+# Jasny raport z oceną ma dodatkowo tabelę skali ocen. Ciaśniejszy skład, żeby strona zmieściła się na A4.
+CSS_ZWARTY = """
+body { font-size: 9.3pt; line-height: 1.34 }
+main { padding-top: 5.5mm }
+th, td { padding: 1.2mm 2.6mm }
+table { margin-bottom: 4mm }
+.pod { margin-bottom: 4mm }
+.uwaga { margin: -1.6mm 0 4mm }
+.uwaga, .wiecej { font-size: 8.5pt }
+h2, h3 { font-size: 11.5pt; margin-bottom: 1.5mm }
+"""
+
+
 def strona(ticker, r, numer):
     wiersze = ujawnienia(ticker)
     if r.get("ocena"):
@@ -142,7 +155,7 @@ def strona(ticker, r, numer):
 <p class="wiecej">Nota prawna: <a href="https://%s">%s</a> · Strona analizy: <a href="https://fundusz.knrkindex.pl/analizy/%s.html">fundusz.knrkindex.pl/analizy/%s.html</a> · Kontakt: <a href="mailto:funduszindex@knrkindex.pl">funduszindex@knrkindex.pl</a></p>
 </main>
 <footer>%s</footer>
-</body></html>""" % (CSS[styl], obraz("byk.png"), ZNACZNIK, e(r["spolka"]), e(r["raport"]),
+</body></html>""" % (CSS[styl] + (CSS_ZWARTY if styl == "jasny" and r.get("ocena") else ""), obraz("byk.png"), ZNACZNIK, e(r["spolka"]), e(r["raport"]),
                       naglowek_tabeli, uj, skala, NOTA, NOTA, ticker, ticker, stopka)
 
 
@@ -165,7 +178,9 @@ def main(tylko=None, podglad=None):
             if strony and nasza(strony[-1]):
                 strony = strony[:-1]
             # Okładka nie ma numeru, więc nowa strona ma numer równy liczbie stron raportu.
-            pg.set_content(strona(ticker, r, len(strony)))
+            # Raport bez okładki (pierwsza strona ma numer 1): nowa strona to kolejna.
+            numer = len(strony) + (1 if r.get("pierwsza_strona_numerowana") else 0)
+            pg.set_content(strona(ticker, r, numer))
             nowa = PdfReader(io.BytesIO(pg.pdf(format="A4", print_background=True, prefer_css_page_size=True)))
             if len(nowa.pages) != 1:
                 sys.exit("%s: strona ujawnień nie mieści się na jednej stronie A4" % ticker)

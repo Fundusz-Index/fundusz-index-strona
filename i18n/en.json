@@ -296,7 +296,12 @@
   "Ropa tanieje mimo zakłóceń w Ormuzie. Europa wchodzi w zimę z niskimi zapasami gazu": "Oil gets cheaper despite disruption in Hormuz. Europe enters winter with low gas stocks",
   "Brent stracił w listopadzie około jednej czwartej wartości, choć przez Ormuz płynie mniej tankowców. Europa zaczyna sezon grzewczy z zapasami gazu o 205 TWh poniżej pięcioletniej średniej.": "Brent lost about a quarter of its value in November, even though fewer tankers are passing through Hormuz. Europe starts the heating season with gas stocks 205 TWh below the five-year average.",
   "Fundusz Index · Studencki fundusz koła INDEX na UEK w Krakowie": "Index Fund · Student-managed fund at Krakow University of Economics",
-  "Fundusz Index to studencki fundusz Koła Naukowego Rynku Kapitałowego INDEX na Uniwersytecie Ekonomicznym w Krakowie (UEK). Portfel wirtualny na tle S&P 500 i analizy spółek z nazwiskami autorów.": "Index Fund is the student-managed fund of the INDEX Capital Markets Student Club at Krakow University of Economics (UEK). A virtual portfolio measured against the S&P 500 and company analyses signed by their authors."
+  "Fundusz Index to studencki fundusz Koła Naukowego Rynku Kapitałowego INDEX na Uniwersytecie Ekonomicznym w Krakowie (UEK). Portfel wirtualny na tle S&P 500 i analizy spółek z nazwiskami autorów.": "Index Fund is the student-managed fund of the INDEX Capital Markets Student Club at Krakow University of Economics (UEK). A virtual portfolio measured against the S&P 500 and company analyses signed by their authors.",
+  "Technologia · listopad 2026 · w portfelu": "Technology · November 2026 · in the portfolio",
+  "listopad 2026": "November 2026",
+  "panele słoneczne": "solar panels",
+  "Cienkowarstwowe panele słoneczne produkowane w USA, backlog 44 GW i ochrona celna rynku. Model DCF na lata 2026-2035 z ulgą Section 45X liczoną do 2032 r. i porównanie z pięcioma spółkami z branży.": "Thin-film solar panels made in the US, a 44 GW backlog and tariff protection of the market. DCF model for 2026-2035 with the Section 45X credit counted until 2032, and a comparison with five industry peers.",
+  "Kurs zakłada, że po wygaśnięciu ulgi Section 45X w 2032 r. spółka straci większość rentowności. Zakontraktowany backlog 44,0 GW, własna technologia cienkowarstwowa CdTe, ok. 80% mocy w USA od 2027 r. i cła na import z Azji wspierają marże także bez ulgi. Model DCF daje 180,38 USD na akcję przy kursie 149,77 USD z 27.11.2026.": "The share price assumes the company loses most of its profitability once the Section 45X credit expires in 2032. A contracted backlog of 44.0 GW, proprietary CdTe thin-film technology, about 80% of capacity in the US from 2027 and tariffs on imports from Asia support margins without the credit too. The DCF model gives USD 180.38 per share against a price of USD 149.77 on 27 November 2026."
  },
  "bez_zmian": [
   "@fundusz.index",
@@ -378,6 +383,10 @@
   "ForFin 2026",
   "Startup Stage",
   "Profit Journal",
-  "EN"
+  "EN",
+  "First Solar (FSLR)",
+  "Radosław Bobeł, Wiktor Kaczor, Mikołaj Małek, Kacper Ziętek",
+  "First Solar",
+  "FSLR"
  ]
 }

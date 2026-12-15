@@ -1,5 +1,18 @@
 [
   {
+    "ticker": "FSLR",
+    "nazwa": "First Solar",
+    "sektor": "Technologia",
+    "data": "2026-11",
+    "data_tekst": "listopad 2026",
+    "metoda": "DCF i porównawcza",
+    "pliki": "PDF",
+    "teza": "Cienkowarstwowe panele słoneczne produkowane w USA, backlog 44 GW i ochrona celna rynku. Model DCF na lata 2026-2035 z ulgą Section 45X liczoną do 2032 r. i porównanie z pięcioma spółkami z branży.",
+    "autorzy": "Radosław Bobeł, Wiktor Kaczor, Mikołaj Małek, Kacper Ziętek",
+    "link": "analizy/fslr.html",
+    "raport": "pliki/analizy/fundusz-index-fslr-2026-11.pdf"
+  },
+  {
     "ticker": "WMB",
     "nazwa": "Williams Companies",
     "sektor": "Energia",
