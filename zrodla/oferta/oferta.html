@@ -22,7 +22,7 @@ h3 { font-size: 12pt; line-height: 1.3; }
 .head span { font-size: 8.5pt; color: var(--muted); }
 .foot { margin-top: auto; padding-top: 5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
 .stack { display: flex; flex-direction: column; }
-.g4 { gap: 3mm; } .g6 { gap: 6mm; } .g8 { gap: 6.5mm; } .g10 { gap: 11mm; }
+.g4 { gap: 3mm; } .g5 { gap: 5.5mm; } .g6 { gap: 6mm; } .g8 { gap: 6.5mm; } .g10 { gap: 11mm; }
 
 /* okładka */
 .cover { background: var(--black); color: #fff; padding: 22mm 20mm 18mm !important; }
@@ -51,6 +51,11 @@ h3 { font-size: 12pt; line-height: 1.3; }
 .steps b { display: block; font-size: 11pt; margin-bottom: 1mm; }
 .steps span { font-size: 9pt; color: var(--ink2); }
 
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.pillars div { background: var(--surface); border-radius: 2mm; padding: 4mm; }
+.pillars i { display: block; font-style: normal; font-weight: 700; font-size: 9pt; color: var(--blue); margin-bottom: 2mm; }
+.pillars b { display: block; font-size: 11pt; line-height: 1.25; margin-bottom: 1.5mm; }
+.pillars span { font-size: 9pt; color: var(--ink2); line-height: 1.45; display: block; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
 .box { background: var(--surface); border-radius: 2mm; padding: 5mm; }
 .box.dark { background: var(--black); color: #fff; }
@@ -78,23 +83,32 @@ td:first-child { font-weight: 700; width: 46mm; }
 <img class="logo" src="logo_d.svg" alt="Fundusz Index">
 <img class="x" src="x_d.svg" alt="">
 <h1>Współpraca z&nbsp;Funduszem Index</h1>
-<p class="lead">Jesteśmy studentami Uniwersytetu Ekonomicznego w Krakowie. Wyceniamy spółki, prowadzimy portfel wirtualny i publikujemy każdą decyzję. Szukamy partnerów, którzy chcą uczyć nas praktyki rynku.</p>
+<p class="lead">Jesteśmy studentami Uniwersytetu Ekonomicznego w Krakowie. Wyceniamy spółki, prowadzimy portfel wirtualny i publikujemy każdą decyzję. Uczymy przyszłych analityków. Szukamy partnerów, którzy chcą uczyć nas praktyki rynku.</p>
 <div class="facts">
 <div><b>4</b><span>spółki w portfelu, każda z raportem i wyceną DCF</span></div>
-<div><b>26</b><span>członków funduszu, w tym 13 analityków podpisanych pod raportami</span></div>
+<div><b>27</b><span>członków funduszu, w tym 13 analityków podpisanych pod raportami</span></div>
 <div><b>185</b><span>członków Koła Naukowego Rynku Kapitałowego INDEX</span></div>
 </div>
-<div class="meta"><span>Oferta dla partnerów · listopad 2026</span><span>fundusz.knrkindex.pl</span></div>
+<div class="meta"><span>Oferta dla partnerów · grudzień 2026</span><span>fundusz.knrkindex.pl</span></div>
 </section>
 
 <!-- 2 -->
 <section class="page">
 <div class="head"><img src="logo_l.svg" alt="Fundusz Index"><span>Oferta dla partnerów</span></div>
-<div class="stack g10">
+<div class="stack g5">
 <div class="stack g4">
 <h2>Kim jesteśmy</h2>
 <p class="lead">Fundusz Index to najstarszy projekt Koła Naukowego Rynku Kapitałowego INDEX na UEK. Jesienią 2026 r. ruszył w nowej formule: z portfelem wirtualnym, własną stroną i raportami pisanymi według jednego standardu.</p>
 <p>Pracujemy jak zespół analityczny. Analitycy dzielą się na sektory, budują modele i bronią swoich wycen przed resztą funduszu. Portfel jest wirtualny, ale proces jest prawdziwy: od analizy, przez głosowanie, po publiczny dziennik decyzji. Prowadzi nas Fundacja Index (KRS 0001137760).</p>
+</div>
+
+<div class="stack g4">
+<h3>Trzy rzeczy, które robimy</h3>
+<div class="pillars">
+<div><i>01</i><b>Analiza</b><span>Wyceniamy spółki z USA, prowadzimy portfel wirtualny i publikujemy raporty podpisane nazwiskiem.</span></div>
+<div><i>02</i><b>Miejsce dla przyszłych analityków</b><span>Skupiamy studentów, którzy chcą pracować w analizie. Nowe osoby dostają podręcznik analityka i zespół, od którego mogą się uczyć.</span></div>
+<div><i>03</i><b>Nauka z&nbsp;Wall Street Prep</b><span>Uczymy się z tych samych materiałów co studenci za granicą. Fundusz ma na platformie własną grupę dla nowych członków.</span></div>
+</div>
 </div>
 
 <div class="stats">
@@ -167,7 +181,7 @@ td:first-child { font-weight: 700; width: 46mm; }
 
 <div class="note">
 <h3>A wsparcie finansowe?</h3>
-<p class="small" style="margin-top:1.5mm">Dziś prosimy o wsparcie merytoryczne. Docelowo chcemy, żeby fundusz zarządzał prawdziwym kapitałem. Pracujemy nad stroną prawną tego rozwiązania i nie chcemy niczego obiecywać, zanim ją domkniemy. Jeśli zechcecie wesprzeć nas finansowo, właściwą formą będzie darowizna na rzecz Fundacji Index. Na tym etapie nie oferujemy wyłączności w branży.</p>
+<p class="small" style="margin-top:1.5mm">Najbardziej zależy nam na wsparciu merytorycznym. Jeśli chcecie wesprzeć nas także finansowo, właściwą formą jest darowizna na rzecz Fundacji Index, która prowadzi projekt. Docelowo chcemy, żeby fundusz zarządzał prawdziwym kapitałem. Pracujemy nad stroną prawną tego rozwiązania i nie chcemy niczego obiecywać, zanim ją domkniemy. Na tym etapie nie oferujemy wyłączności w branży.</p>
 </div>
 </div>
 <div class="foot"><span>Fundusz Index · Koło Naukowe Rynku Kapitałowego INDEX, UEK</span><span>3</span></div>
@@ -179,7 +193,7 @@ td:first-child { font-weight: 700; width: 46mm; }
 <div class="stack g8">
 <div class="stack g4">
 <div style="display:flex;align-items:center;gap:4mm"><img src="logo_kolo.png" alt="Logo KNRK INDEX" style="width:12mm;height:12mm"><h2>Za nami stoi koło INDEX</h2></div>
-<p class="lead">Fundusz to 26 wybranych członków KNRK INDEX, jednej z najbardziej aktywnych organizacji studenckich na UEK. Partner funduszu dociera do całej tej społeczności.</p>
+<p class="lead">Fundusz to 27 wybranych członków KNRK INDEX, jednej z najbardziej aktywnych organizacji studenckich na UEK. Partner funduszu dociera do całej tej społeczności.</p>
 </div>
 
 <div class="stats">
@@ -196,7 +210,7 @@ td:first-child { font-weight: 700; width: 46mm; }
 </div>
 <div class="stack g4">
 <h3>Absolwenci i obecność</h3>
-<p class="small">Absolwenci koła pracują m.in. w bankach inwestycyjnych w Londynie, funduszach private equity i venture capital, firmach Wielkiej Czwórki i doradztwie strategicznym. Jesteśmy obecni na Open Eyes Economy Summit 2026 w Krakowie. Rozmawiamy też o udziale w SMIF|UK, konferencji studenckich funduszy w Wielkiej Brytanii.</p>
+<p class="small">Absolwenci koła pracują m.in. w bankach inwestycyjnych w Londynie, funduszach private equity i venture capital, firmach Wielkiej Czwórki i doradztwie strategicznym. Byliśmy na Open Eyes Economy Summit 2026 w Krakowie. Rozmawiamy też o udziale w SMIF|UK, konferencji studenckich funduszy w Wielkiej Brytanii.</p>
 </div>
 </div>
 
@@ -214,7 +228,7 @@ td:first-child { font-weight: 700; width: 46mm; }
 <div><p class="small">Strona: fundusz.knrkindex.pl<br>LinkedIn: linkedin.com/company/index-fund<br>Fundacja Index, ul. Wizjonerów 7/112, 31-356 Kraków</p></div>
 </div>
 
-<p class="tiny">Fundusz Index to edukacyjny projekt studentów prowadzony przez Fundację Index (KRS 0001137760). Nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27 maja 2004 r. o funduszach inwestycyjnych, nie zbiera pieniędzy na inwestycje i nie prowadzi działalności maklerskiej. Portfel jest wirtualny. Liczby dotyczące koła i jego projektów pochodzą z materiałów KNRK INDEX. Stan na listopad 2026 r.</p>
+<p class="tiny">Fundusz Index to edukacyjny projekt studentów prowadzony przez Fundację Index (KRS 0001137760). Nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27 maja 2004 r. o funduszach inwestycyjnych, nie zbiera pieniędzy na inwestycje i nie prowadzi działalności maklerskiej. Portfel jest wirtualny. Liczby dotyczące koła i jego projektów pochodzą z materiałów KNRK INDEX. Stan na grudzień 2026 r.</p>
 </div>
 <div class="foot"><span>Fundusz Index · Koło Naukowe Rynku Kapitałowego INDEX, UEK</span><span>4</span></div>
 </section>
