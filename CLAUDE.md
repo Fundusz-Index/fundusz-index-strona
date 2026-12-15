@@ -57,7 +57,7 @@ Ten plik czyta każdy czat, który pracuje nad stroną. Aktualizuj go, gdy zmien
 | SEO strony głównej | Tytuł i opis z frazami „studencki fundusz”, „koło INDEX”, „UEK”, „Kraków”. Dane strukturalne JSON-LD (`Organization` + `WebSite`, nazwy zastępcze, LinkedIn, koło i UEK jako organizacje nadrzędne) w `<head>` `index.html`; logo dla Google: `assets/img/logo-512.png`. `.htaccess` przekierowuje `/index.html` na `/` (i `/en/index.html` na `/en/`). Tytuły analiz: „Spółka (TICKER): analiza i wycena · Fundusz Index” |
 | `en/*.html`, `assets/js/en.js` | Wersja angielska, generowana. Źródło: polskie strony + `i18n/en.json` |
 | `i18n/en.json` | Słownik: `teksty` (polski → angielski, klucz to dokładny tekst ze strony, skryptu albo danych) i `bez_zmian` (nazwiska, tickery, nazwy własne). Angielski brytyjski, bez długich myślników. Nazwa po angielsku: „Index Fund”, portfel: „virtual portfolio” |
-| `data/transakcje.csv` | Każde kupno i sprzedaż: `data,typ,ticker,kwota_pln,liczba_akcji,uzasadnienie` |
+| `data/transakcje.csv` | Każde kupno i sprzedaż: `data,typ,ticker,kwota_pln,liczba_akcji,uzasadnienie`. Sam wpis nie zmienia strony Portfel: skład, „Dlaczego mamy te spółki” i dziennik decyzji czytają `portfolio.json`. Po dodaniu transakcji od razu uruchom `gh workflow run aktualizacja-danych.yml --ref main` i sprawdź, że spółka jest w `pozycje` i `transakcje` (uwaga Szymona z 15.12.2026). W ciągu dnia zakup rozlicza się po bieżącym kursie, nocna aktualizacja przelicza go po kursie zamknięcia |
 | `data/spolki.json` | Opis spółek; nowa spółka w transakcjach musi mieć tu wpis |
 
 ## Zasady treści (ustalone, nie zmieniaj bez decyzji zarządu)
