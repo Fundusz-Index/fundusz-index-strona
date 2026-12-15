@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Index Fund: partnership offer</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --black:#0D0D0D; --ink2:#3A3A3A; --muted:#767676; --line:#E6E6E6; --surface:#F3F3F3; --yellow:#FFD60A; --navy:#14213D; --blue:#3463A6; --ondark:#BDBDBD; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; color: var(--black); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: tabular-nums; }
+.page { width: 210mm; height: 297mm; padding: 16mm 20mm 13mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 22pt; line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-size: 12pt; line-height: 1.3; }
+.lead { font-size: 11.5pt; line-height: 1.45; color: var(--ink2); max-width: 150mm; }
+.small { font-size: 9pt; color: var(--ink2); }
+.tiny { font-size: 8pt; color: var(--muted); line-height: 1.45; }
+.head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5mm; border-bottom: 1px solid var(--line); margin-bottom: 8mm; }
+.head img { height: 7mm; }
+.head span { font-size: 8.5pt; color: var(--muted); }
+.foot { margin-top: auto; padding-top: 5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+.stack { display: flex; flex-direction: column; }
+.g4 { gap: 3mm; } .g5 { gap: 5.5mm; } .g6 { gap: 6mm; } .g8 { gap: 6.5mm; } .g10 { gap: 11mm; }
+
+/* okładka */
+.cover { background: var(--black); color: #fff; padding: 22mm 20mm 18mm !important; }
+.cover .logo { height: 11mm; align-self: flex-start; }
+.cover h1 { font-size: 44pt; line-height: 1.04; letter-spacing: -0.02em; margin-top: 62mm; max-width: 150mm; }
+.cover .lead { color: var(--ondark); margin-top: 8mm; max-width: 128mm; font-size: 13pt; }
+.cover .x { position: absolute; right: 16mm; top: 60mm; width: 58mm; }
+.cover .facts { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; }
+.cover .facts div { border-top: 1px solid #3A3A3A; padding-top: 4mm; }
+.cover .facts b { display: block; font-size: 20pt; line-height: 1.1; }
+.cover .facts span { font-size: 9pt; color: var(--ondark); }
+.cover .meta { margin-top: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ondark); }
+
+/* liczby */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+.stats div { border-top: 3px solid var(--black); padding-top: 3mm; }
+.stats b { display: block; font-size: 19pt; line-height: 1.1; }
+.stats span { font-size: 9pt; color: var(--ink2); }
+
+/* kroki */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; border: 1px solid var(--line); border-radius: 2mm; }
+.steps.three { grid-template-columns: repeat(3, 1fr); }
+.steps div { padding: 4mm; border-right: 1px solid var(--line); counter-increment: s; }
+.steps div:last-child { border-right: 0; }
+.steps div::before { content: counter(s); display: flex; width: 7mm; height: 7mm; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-weight: 700; font-size: 9.5pt; border-radius: 50%; margin-bottom: 3mm; }
+.steps b { display: block; font-size: 11pt; margin-bottom: 1mm; }
+.steps span { font-size: 9pt; color: var(--ink2); }
+
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.pillars div { background: var(--surface); border-radius: 2mm; padding: 4mm; }
+.pillars i { display: block; font-style: normal; font-weight: 700; font-size: 9pt; color: var(--blue); margin-bottom: 2mm; }
+.pillars b { display: block; font-size: 11pt; line-height: 1.25; margin-bottom: 1.5mm; }
+.pillars span { font-size: 9pt; color: var(--ink2); line-height: 1.45; display: block; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.box { background: var(--surface); border-radius: 2mm; padding: 5mm; }
+.box.dark { background: var(--black); color: #fff; }
+.box.dark .small { color: var(--ondark); }
+ul.list { margin: 3mm 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2.2mm; }
+ul.list li { padding-left: 5mm; position: relative; font-size: 9.5pt; line-height: 1.45; }
+ul.list li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 2mm; height: 2mm; background: var(--navy); }
+.dark ul.list li::before { background: #fff; }
+ul.list b { font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+th { background: var(--black); color: #fff; text-align: left; padding: 2.6mm 3.5mm; font-size: 9pt; }
+td { padding: 2.3mm 3.5mm; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+td:first-child { font-weight: 700; width: 46mm; }
+.note { border-left: 3px solid var(--navy); padding: 1mm 0 1mm 5mm; }
+.contact { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8mm; align-items: end; }
+.contact .mail { font-size: 15pt; font-weight: 700; }
+.mark { display: inline-block; width: 12mm; height: 1.2mm; background: var(--yellow); margin-bottom: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="page cover">
+<img class="logo" src="logo_d.svg" alt="Index Fund">
+<img class="x" src="x_d.svg" alt="">
+<h1>Partner with Index&nbsp;Fund</h1>
+<p class="lead">We are students of Krakow University of Economics. We value companies, run a virtual portfolio and publish every decision. We train future analysts. We are looking for partners who want to teach us how the market works in practice.</p>
+<div class="facts">
+<div><b>4</b><span>companies in the portfolio, each with a report and a DCF valuation</span></div>
+<div><b>27</b><span>fund members, including 13 analysts who sign the reports</span></div>
+<div><b>185</b><span>members of the INDEX Capital Markets Student Club</span></div>
+</div>
+<div class="meta"><span>Partnership offer · December 2026</span><span>fundusz.knrkindex.pl</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+<div class="head"><img src="logo_l.svg" alt="Index Fund"><span>Partnership offer</span></div>
+<div class="stack g5">
+<div class="stack g4">
+<h2>Who we are</h2>
+<p class="lead">Index Fund is the oldest project of the INDEX Capital Markets Student Club at Krakow University of Economics. In autumn 2026 it relaunched in a new form: with a virtual portfolio, its own website and reports written to a single standard.</p>
+<p>We work like a research team. Analysts are split by sector, build models and defend their valuations in front of the rest of the fund. The portfolio is virtual, but the process is real: from analysis, through a vote, to a public decision log. The project is run by Fundacja Index (KRS 0001137760).</p>
+</div>
+
+<div class="stack g4">
+<h3>Three things we do</h3>
+<div class="pillars">
+<div><i>01</i><b>Research</b><span>We value US companies, run a virtual portfolio and publish reports signed by their authors.</span></div>
+<div><i>02</i><b>A home for future analysts</b><span>We bring together students who want to work in research. New members get an analyst handbook and a team to learn from.</span></div>
+<div><i>03</i><b>Learning with Wall Street Prep</b><span>We learn from the same materials as students abroad. The fund has its own group on the platform for new members.</span></div>
+</div>
+</div>
+
+<div class="stats">
+<div><b>PLN 100k</b><span>of notional capital in the virtual portfolio since 13 January 2026</span></div>
+<div><b>5</b><span>analyses of US companies: Alphabet, Chevron, Williams, EMCOR, AMD</span></div>
+<div><b>c. 24</b><span>pages in an average report: DCF model, multiples, risks</span></div>
+<div><b>S&amp;P 500</b><span>in PLN is the benchmark we measure our result against</span></div>
+</div>
+
+<div class="stack g4">
+<h3>How we make decisions</h3>
+<div class="steps">
+<div><b>Analysis</b><span>A team values the company using DCF and comparables.</span></div>
+<div><b>Pitch</b><span>The authors present their thesis and answer questions.</span></div>
+<div><b>Vote</b><span>A company enters the portfolio when most members back it.</span></div>
+<div><b>Publication</b><span>The trade and the report appear on our website.</span></div>
+</div>
+</div>
+
+<div class="cols">
+<div class="note"><h3>We show everything</h3><p class="small" style="margin-top:1.5mm">Portfolio holdings, performance against the index, every trade with its rationale and the full reports. We do not pick only the decisions that worked.</p></div>
+<div class="note"><h3>We sign our work</h3><p class="small" style="margin-top:1.5mm">Every analysis names its authors, date and method and has a disclosures section. We learn the standards that apply in the profession.</p></div>
+</div>
+</div>
+<div class="foot"><span>Index Fund · INDEX Capital Markets Student Club, Krakow University of Economics</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+<div class="head"><img src="logo_l.svg" alt="Index Fund"><span>Partnership offer</span></div>
+<div class="stack g8">
+<div class="stack g4">
+<h2>What we can do together</h2>
+<p class="lead">We are building our own series of panels with practitioners, separate from the INDEX club meetings, and we are looking for partners. We agree the scope in conversation, with no price list.</p>
+</div>
+
+<div class="cols">
+<div class="box">
+<h3>What a partner gets</h3>
+<ul class="list">
+<li><b>Access to talent.</b> Students who build models and write reports week in, week out. Natural candidates for internships and junior roles.</li>
+<li><b>Your own panel at the fund.</b> A session with our team in the Index Fund panel series. Larger events can be opened to the whole INDEX club.</li>
+<li><b>Visibility.</b> Your logo and profile on the fund website and a post about the partnership on our LinkedIn.</li>
+<li><b>Joint content.</b> An expert article on the fund website.</li>
+</ul>
+</div>
+<div class="box dark">
+<h3>What we are looking for</h3>
+<ul class="list">
+<li><b>Financial support</b> for the panel series and the fund's activities.</li>
+<li><b>Speakers for the fund's panels:</b> practitioners in valuation, research and portfolio management.</li>
+<li><b>Feedback</b> on our models and reports from people who do this for a living.</li>
+<li><b>Access to the data and tools</b> that analysts use.</li>
+<li><b>Office visits, internships</b> and passes to industry conferences.</li>
+</ul>
+</div>
+</div>
+
+<div class="stack g4">
+<h3>Examples of cooperation</h3>
+<table>
+<thead><tr><th>Partner</th><th>What we can do together</th></tr></thead>
+<tbody>
+<tr><td>Asset managers and brokerage houses</td><td>A panel with a portfolio manager or analyst, a review of our valuation by your research team, an office visit.</td></tr>
+<tr><td>Banks, advisory and audit</td><td>A valuation or M&amp;A workshop, a case study for our members, a recruitment session.</td></tr>
+<tr><td>Data, tools and training</td><td>Access for the team, platform training, a data source credit in our reports.</td></tr>
+<tr><td>Industry bodies and media</td><td>Patronage, speakers, conference places, publication of our commentary.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+<h3>How can you support us financially?</h3>
+<p class="small" style="margin-top:1.5mm">The right form is a donation to Fundacja Index, the foundation that runs the project. The money goes towards the panel series, trips and tools for the team. In the long run we want the fund to manage real capital. We are working on the legal side of that and do not want to promise anything before it is settled. At this stage we do not offer industry exclusivity.</p>
+</div>
+</div>
+<div class="foot"><span>Index Fund · INDEX Capital Markets Student Club, Krakow University of Economics</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+<div class="head"><img src="logo_l.svg" alt="Index Fund"><span>Partnership offer</span></div>
+<div class="stack g8">
+<div class="stack g4">
+<div style="display:flex;align-items:center;gap:4mm"><img src="logo_kolo.png" alt="INDEX club logo" style="width:12mm;height:12mm"><h2>The INDEX club stands behind us</h2></div>
+<p class="lead">The fund is 27 selected members of the INDEX club, one of the most active student organisations at our university. A partner of the fund reaches this whole community.</p>
+</div>
+
+<div class="stats">
+<div><b>185</b><span>club members in 2026/2027</span></div>
+<div><b>25+</b><span>years of the fund's activity within the club</span></div>
+<div><b>11</b><span>projects: conferences, competitions, a magazine, workshops</span></div>
+<div><b>c. 3,000</b><span>participants in the INDEX Investment Challenge stock market game</span></div>
+</div>
+
+<div class="cols">
+<div class="stack g4">
+<h3>Club projects</h3>
+<p class="small"><b>Capital Market Days</b>: one of the largest student conferences on capital markets in Poland. <b>Consulting Academy</b>: full-day workshops with experts; the latest campaign drew 1.28m views and 212 applications. <b>Profit Journal</b>: a finance magazine reaching more than 1,000 students. <b>Startup Stage</b>: more than 200 participants at every edition.</p>
+</div>
+<div class="stack g4">
+<h3>Alumni and presence</h3>
+<p class="small">Club alumni work at investment banks in London, private equity and venture capital funds, Big Four firms and strategy consultancies. We attended the Open Eyes Economy Summit 2026 in Kraków. We are also in talks about joining SMIF|UK, the UK conference of student-managed funds.</p>
+</div>
+</div>
+
+<div class="stack g4">
+<h3>How to start</h3>
+<div class="steps three">
+<div><b>Write to us</b><span>A short message is enough. We reply within a few working days.</span></div>
+<div><b>Let's talk</b><span>30 minutes online or in Kraków. We learn your goals and say what we can offer.</span></div>
+<div><b>Agree a first step</b><span>Usually one panel or workshop. We plan the rest afterwards.</span></div>
+</div>
+</div>
+
+<div class="box dark contact">
+<div><span class="mark"></span><p class="small">Partner relations</p><p class="mail">funduszindex@knrkindex.pl</p><p class="small" style="margin-top:2mm">Szymon Jakubowski and Michał Bożek</p></div>
+<div><p class="small">Website: fundusz.knrkindex.pl/en<br>LinkedIn: linkedin.com/company/index-fund<br>Fundacja Index, ul. Wizjonerów 7/112, 31-356 Kraków, Poland</p></div>
+</div>
+
+<p class="tiny">Index Fund is an educational student project run by Fundacja Index (KRS 0001137760). It is not an investment fund within the meaning of the Polish Act of 27 May 2004 on investment funds, it does not raise money for investment and it does not provide brokerage services. The portfolio is virtual. Figures on the club and its projects come from INDEX club materials. As at December 2026.</p>
+</div>
+<div class="foot"><span>Index Fund · INDEX Capital Markets Student Club, Krakow University of Economics</span><span>4</span></div>
+</section>
+</body>
+</html>

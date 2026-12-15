@@ -63,8 +63,15 @@ def tlumacz(surowy, teksty, bez_zmian, braki, w_atrybucie=False):
     return surowy
 
 
+# Pliki, które mają angielską wersję: strony angielskie linkują do niej.
+PLIKI_EN = {"pliki/fundusz-index-oferta-wspolpracy.pdf": "pliki/index-fund-partnership-offer.pdf"}
+
+
 def sciezka(link, artykul=False):
     """Linki do przetłumaczonych stron zostają w en/. Reszta wskazuje katalog wyżej."""
+    for pl, en in PLIKI_EN.items():
+        if link.endswith(pl):
+            link = link[:-len(pl)] + en
     if artykul:
         # Źródło leży w artykuly/, wynik w en/artykuly/: '../portfel.html' to już en/portfel.html.
         if not link.startswith("../"):
