@@ -1,41 +1,41 @@
 {
- "zaktualizowano": "2026-12-15T16:08+00:00",
+ "zaktualizowano": "2026-12-15T16:23+00:00",
  "stan_na": "2026-12-15",
  "kapital_startowy_pln": 100000.0,
  "data_startu": "2026-01-13",
  "benchmark": "S&P 500",
  "kurs_usdpln": 4.1515,
  "podsumowanie": {
-  "wartosc_pln": 113256.89,
-  "gotowka_pln": 53884.53,
-  "gotowka_waga": 47.58,
-  "zwrot_od_startu": 13.26,
-  "benchmark_od_startu": 15.02,
+  "wartosc_pln": 113253.5,
+  "gotowka_pln": 36993.29,
+  "gotowka_waga": 32.66,
+  "zwrot_od_startu": 13.25,
+  "benchmark_od_startu": 15.2,
   "zmiana_dzienna": -0.11,
-  "benchmark_zmiana_dzienna": -0.33,
-  "liczba_pozycji": 4
+  "benchmark_zmiana_dzienna": -0.17,
+  "liczba_pozycji": 5
  },
  "okresy": {
   "1M": {
    "f": 0.67,
-   "b": -4.09
+   "b": -3.94
   },
   "3M": {
    "f": 3.26,
-   "b": 1.15
+   "b": 1.31
   },
   "6M": {
-   "f": 7.21,
-   "b": 5.16
+   "f": 7.2,
+   "b": 5.33
   },
   "YTD": {
-   "f": 13.26,
-   "b": 15.02
+   "f": 13.25,
+   "b": 15.2
   },
   "1R": null,
   "start": {
-   "f": 13.26,
-   "b": 15.02
+   "f": 13.25,
+   "b": 15.2
   }
  },
  "pozycje": [
@@ -48,12 +48,28 @@
    "raport": "pliki/analizy/fundusz-index-cvx-2026-10.pdf",
    "autorzy": "Mikołaj Bujacz, Hubert Kamiński, Kacper Ziętek",
    "liczba_akcji": 23.464,
-   "kurs_usd": 193.95,
-   "wartosc_pln": 18892.86,
+   "kurs_usd": 193.63,
+   "wartosc_pln": 18862.18,
    "koszt_pln": 16000.0,
-   "waga": 16.68,
-   "zwrot": 18.08,
-   "zmiana_dzienna": -1.49
+   "waga": 16.65,
+   "zwrot": 17.89,
+   "zmiana_dzienna": -1.65
+  },
+  {
+   "ticker": "FSLR",
+   "nazwa": "First Solar",
+   "sektor": "Technologia",
+   "opis": "panele słoneczne",
+   "analiza": "analizy/fslr.html",
+   "raport": "pliki/analizy/fundusz-index-fslr-2026-11.pdf",
+   "autorzy": "Radosław Bobeł, Wiktor Kaczor, Mikołaj Małek, Kacper Ziętek",
+   "liczba_akcji": 28.7467,
+   "kurs_usd": 141.61,
+   "wartosc_pln": 16900.0,
+   "koszt_pln": 16900.0,
+   "waga": 14.92,
+   "zwrot": 0.0,
+   "zmiana_dzienna": -1.22
   },
   {
    "ticker": "WMB",
@@ -64,12 +80,12 @@
    "raport": "pliki/analizy/fundusz-index-wmb-2026-10.pdf",
    "autorzy": "Szymon Jakubowski, Wojciech Łopatecki, Mikołaj Małek",
    "liczba_akcji": 57.0172,
-   "kurs_usd": 69.45,
-   "wartosc_pln": 16439.29,
+   "kurs_usd": 69.4,
+   "wartosc_pln": 16427.46,
    "koszt_pln": 15000.0,
-   "waga": 14.52,
-   "zwrot": 9.6,
-   "zmiana_dzienna": -0.22
+   "waga": 14.51,
+   "zwrot": 9.52,
+   "zmiana_dzienna": -0.29
   },
   {
    "ticker": "EME",
@@ -80,12 +96,12 @@
    "raport": "pliki/analizy/fundusz-index-eme-2026-10.pdf",
    "autorzy": "Michał Bożek, Krzysztof Paś",
    "liczba_akcji": 4.5463,
-   "kurs_usd": 641.43,
-   "wartosc_pln": 12106.44,
+   "kurs_usd": 640.81,
+   "wartosc_pln": 12094.65,
    "koszt_pln": 11000.0,
-   "waga": 10.69,
-   "zwrot": 10.06,
-   "zmiana_dzienna": 0.48
+   "waga": 10.68,
+   "zwrot": 9.95,
+   "zmiana_dzienna": 0.38
   },
   {
    "ticker": "GOOGL",
@@ -96,31 +112,42 @@
    "raport": "pliki/analizy/fundusz-index-googl-2026-10.pdf",
    "autorzy": "Filip Timofiejczuk, Paweł Osiński, Jakub Kochański",
    "liczba_akcji": 10.8054,
-   "kurs_usd": 266.03,
-   "wartosc_pln": 11933.76,
+   "kurs_usd": 266.97,
+   "wartosc_pln": 11975.93,
    "koszt_pln": 13000.0,
-   "waga": 10.54,
-   "zwrot": -8.2,
-   "zmiana_dzienna": -0.21
+   "waga": 10.57,
+   "zwrot": -7.88,
+   "zmiana_dzienna": 0.14
   }
  ],
  "gotowka": {
   "ticker": "IB01",
   "nazwa": "iShares $ Treasury Bond 0-1yr UCITS ETF",
   "opis": "obligacje skarbowe USA do roku",
-  "jednostki": 105.5418,
-  "kurs_usd": 122.98,
-  "zmiana_dzienna": 0.02
+  "jednostki": 72.4457,
+  "kurs_usd": 123.0,
+  "zmiana_dzienna": 0.03
  },
  "obserwowane": [
   {
    "ticker": "AMD",
    "nazwa": "Advanced Micro Devices",
-   "kurs_usd": 412.98,
-   "zmiana_dzienna": 1.1
+   "kurs_usd": 413.44,
+   "zmiana_dzienna": 1.21
   }
  ],
  "transakcje": [
+  {
+   "data": "2026-12-15",
+   "rozliczono": "2026-12-15",
+   "typ": "kupno",
+   "ticker": "FSLR",
+   "nazwa": "First Solar",
+   "sektor": "Technologia",
+   "kwota_pln": 16900.0,
+   "liczba_akcji": 28.7467,
+   "uzasadnienie": "Kurs zakłada, że po wygaśnięciu ulgi Section 45X w 2032 r. spółka straci większość rentowności. Zakontraktowany backlog 44,0 GW, własna technologia cienkowarstwowa CdTe, ok. 80% mocy w USA od 2027 r. i cła na import z Azji wspierają marże także bez ulgi. Model DCF daje 180,38 USD na akcję przy kursie 149,77 USD z 27.11.2026."
+  },
   {
    "data": "2026-06-02",
    "rozliczono": "2026-06-02",
@@ -2595,13 +2622,14 @@
   },
   {
    "d": "2026-12-15",
-   "f": 113256.89,
-   "b": 115020.48,
+   "f": 113253.5,
+   "b": 115204.36,
    "w": {
     "EME": 10.7,
-    "GOOGL": 10.5,
+    "GOOGL": 10.6,
     "WMB": 14.5,
-    "CVX": 16.7
+    "CVX": 16.7,
+    "FSLR": 14.9
    }
   }
  ],
