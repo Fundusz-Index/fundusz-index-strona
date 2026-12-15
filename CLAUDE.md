@@ -64,7 +64,7 @@ Ten plik czyta każdy czat, który pracuje nad stroną. Aktualizuj go, gdy zmien
 ## Zasady treści (ustalone, nie zmieniaj bez decyzji zarządu)
 
 - Język polski. Krótkie zdania, naturalny, ciepły, profesjonalny ton. **Bez długich myślników (—)**. Bez słów-wypełniaczy.
-- **Na stronach HTML bez ocen typu „kupuj”, „trzymaj”, bez cen docelowych i upside.** Pokazujemy przedziały wycen i metodę. Raporty PDF publikujemy w wersji autorów, z ocenami (decyzja Szymona z 15.11.2026). Warunek: pełne ujawnienia przy każdej analizie, zwłaszcza data i godzina pierwszej publikacji (MAR art. 20, rozp. 2016/958).
+- **Na stronach HTML bez ocen typu „kupuj”, „trzymaj”, bez cen docelowych i upside.** Pokazujemy przedziały wycen i metodę. **Raporty PDF też bez słów „kupuj”, „trzymaj”, „sprzedaj” i bez słowa „rekomendacja”** (decyzja zarządu z 15.12.2026, uwaga Krzysztofa Pasia; zastępuje decyzję z 15.11.2026 o publikowaniu PDF-ów z ocenami). W raporcie mogą zostać: słowo „upside” z wartością procentową, kurs bieżący, wartość z naszej wyceny i cena, która wyszła z modelu, oraz wagi metod. Przed dodaniem PDF-a sprawdź: `pdftotext plik.pdf - | grep -i "kupuj\|trzymaj\|sprzedaj\|rekomendac"`. Raport bez oceny nie ma pola `ocena` w `raporty.json`, więc strona ujawnień jest bez wiersza „Ocena w raporcie” i bez skali ocen. Pełne ujawnienia przy każdej analizie zostają (MAR art. 20, rozp. 2016/958).
 - **Autorzy zawsze podani** przy analizach i artykułach. Każda analiza ma sekcję ujawnień (autorzy, data, czy fundusz i autorzy mają akcje).
 - Zastrzeżenie: projekt edukacyjny, nie fundusz inwestycyjny w rozumieniu ustawy z 27.05.2004, portfel wirtualny, analizy to nie porada inwestycyjna.
 - Układ nie może przypominać strony Hossa ProCapital.
@@ -100,4 +100,5 @@ Ten plik czyta każdy czat, który pracuje nad stroną. Aktualizuj go, gdy zmien
 - Opiekun naukowy: do ustalenia, może go nie być (blok usunięty z `o-funduszu.html`). Partnerów na razie brak.
 - Wersja angielska, etap 2: strony analiz, dokumenty prawne i raporty PDF po angielsku (oferta dla partnerów już jest); obrazek podglądu linku (og) z angielskim hasłem. Do potwierdzenia przez zarząd: angielska nazwa „Index Fund” (w finansach „index fund” to fundusz pasywny).
 - Pomysły odłożone: panel do edycji treści (Pages CMS), dywidendy w wynikach, strona jako aplikacja na telefon (PWA).
+- **Oceny w starszych raportach PDF (15.12.2026):** First Solar jest poprawiony (bez „KUPUJ” i „rekomendacji”, w ramce na pierwszej stronie „UPSIDE”). Słowa ocen lub „rekomendacja” zostały w PDF-ach WMB („TRZYMAJ”, skala ocen na stronie ujawnień), EME („Kupuj”), AMD i GOOGL. Do poprawy potrzebne pliki źródłowe od autorów; decyzja Szymona, czy poprawiamy.
 - Kontekst prawny: dokument „Strona_funduszu_kontekst_prawny.md” w projekcie Fundusz INDEX.
