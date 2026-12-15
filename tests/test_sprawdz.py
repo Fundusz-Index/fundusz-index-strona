@@ -18,6 +18,7 @@ class TestSprawdzanie(unittest.TestCase):
             shutil.copytree(ROOT / nazwa, self.tmp / nazwa)
         for plik in ROOT.glob("*.html"):
             shutil.copy(plik, self.tmp / plik.name)
+        shutil.copy(ROOT / "favicon.ico", self.tmp / "favicon.ico")  # ikona w katalogu głównym, linkowana z każdej strony
         self._root, self._data = S.ROOT, S.DATA
         S.ROOT, S.DATA = self.tmp, self.tmp / "data"
 
