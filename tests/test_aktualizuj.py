@@ -47,6 +47,30 @@ class TestPortfel(unittest.TestCase):
         self.assertAlmostEqual(w["pozycje"][0]["zmiana_dzienna"], 20.0)
         self.assertAlmostEqual(w["pozycje"][0]["zwrot"], 32.0)
 
+    def test_historia_od_zakupu(self):
+        kursy = {"aaa.us": {SESJE[1]: 10.0, SESJE[2]: 10.0, SESJE[3]: 12.0}, "bbb.us": {d: 20.0 for d in SESJE},
+                 "^spx": {d: 5000.0 for d in SESJE}}
+        fx = {SESJE[1]: 4.0, SESJE[2]: 4.0, SESJE[3]: 4.4}
+        t = [tr(D(2026, 10, 26), "kupno", "AAA", 50000), tr(D(2026, 10, 27), "kupno", "BBB", 10000)]
+        w = A.policz(USTAWIENIA, SPOLKI, t, kursy, fx, "^spx")
+        poz = {p["ticker"]: p for p in w["pozycje"]}
+        a, b = poz["AAA"]["od_zakupu"], poz["BBB"]["od_zakupu"]
+        self.assertEqual((a["od"], a["kurs"], a["waluta"]), ("2026-10-26", 20.0, 10.0))
+        self.assertEqual(a["s"], [0.0, 0.0, 32.0])  # 1,2 × 1,1 = 1,32
+        self.assertEqual(a["s"][-1], poz["AAA"]["zwrot"])  # jeden zakup: to samo co zwrot pozycji
+        self.assertEqual((b["od"], b["kurs"], b["waluta"], b["s"]), ("2026-10-27", 0.0, 10.0, [0.0, 10.0]))
+        # tyle punktów, ile sesji w serii od dnia zakupu
+        self.assertEqual(len(b["s"]), len([p for p in w["seria"] if p["d"] >= b["od"]]))
+
+    def test_historia_znika_po_sprzedazy_calosci(self):
+        kursy = {"aaa.us": {d: 10.0 for d in SESJE}, "bbb.us": {d: 20.0 for d in SESJE}, "^spx": {d: 5000.0 for d in SESJE}}
+        fx = {d: 4.0 for d in SESJE}
+        t = [tr(D(2026, 10, 26), "kupno", "AAA", akcje=100), tr(D(2026, 10, 27), "sprzedaz", "AAA", akcje=100),
+             tr(D(2026, 10, 28), "kupno", "AAA", akcje=50)]
+        w = A.policz(USTAWIENIA, SPOLKI, t, kursy, fx, "^spx")
+        self.assertEqual(w["pozycje"][0]["od_zakupu"]["od"], "2026-10-28")
+        self.assertEqual(w["pozycje"][0]["od_zakupu"]["s"], [0.0])
+
     def test_sprzedaz_czesciowa(self):
         kursy = {"aaa.us": {SESJE[1]: 10.0, SESJE[2]: 20.0, SESJE[3]: 20.0}, "bbb.us": {d: 20.0 for d in SESJE},
                  "^spx": {d: 5000.0 for d in SESJE}}

@@ -190,6 +190,57 @@
     return t ? { tekst: t.uzasadnienie, data: t.data } : { tekst: '', data: '' };
   }
 
+  /* Mały wykres w rozwinięciu spółki: zwrot w PLN od pierwszego zakupu na tle S&P 500 z tego samego dnia.
+     Dane: pole od_zakupu przy pozycji (portfolio.json), benchmark z pola b w P.seria. Bez ręcznych wpisów. */
+  function wykresSpolki(p) {
+    var z = p.od_zakupu;
+    if (!z || !z.s || z.s.length < 2) return '';
+    var i0 = -1;
+    for (var q = 0; q < P.seria.length; q++) { if (P.seria[q].d >= z.od) { i0 = q; break; } }
+    if (i0 < 0) return '';
+    var dni = P.seria.slice(i0), n = Math.min(z.s.length, dni.length);
+    if (n < 2) return '';
+    var s = z.s.slice(0, n), b = dni.slice(0, n).map(function (x) { return (x.b / dni[0].b - 1) * 100; });
+    var W = 360, H = 172, L = 6, R = 246, T = 14, B = 134;
+    var lo = Math.min(0, Math.min.apply(null, s), Math.min.apply(null, b));
+    var hi = Math.max(0, Math.max.apply(null, s), Math.max.apply(null, b));
+    if (hi - lo < 1) hi = lo + 1;
+    var X = function (k) { return L + k / (n - 1) * (R - L); };
+    var Y = function (v) { return B - (v - lo) / (hi - lo) * (B - T); };
+    var linia = function (a) { return a.map(function (v, k) { return X(k).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' '); };
+    var ys = Y(s[n - 1]), yb = Y(b[n - 1]);
+    if (Math.abs(ys - yb) < 36) { var sr = (ys + yb) / 2, zn = ys <= yb ? -1 : 1; ys = sr + zn * 18; yb = sr - zn * 18; }
+    var przes = Math.max(0, T + 12 - Math.min(ys, yb)) - Math.max(0, Math.max(ys, yb) + 16 - (H - 4));
+    ys += przes; yb += przes;
+    var podpis = function (y, nazwa, wart, kolor) {
+      return '<text x="' + (R + 12) + '" y="' + (y - 2).toFixed(1) + '" style="fill:' + kolor + '">' + nazwa + '</text>' +
+        '<text class="v" x="' + (R + 12) + '" y="' + (y + 15).toFixed(1) + '" style="fill:' + kolor + '">' + FI.pct(wart) + '</text>';
+    };
+    var x0 = X(0), y0 = +Y(0).toFixed(1);
+    var svg = '<line x1="' + L + '" x2="' + R + '" y1="' + y0 + '" y2="' + y0 + '" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<polyline points="' + linia(b) + '" fill="none" stroke="var(--bench)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + R + '" cy="' + Y(b[n - 1]).toFixed(1) + '" r="3.5" fill="var(--bench)"/>' +
+      '<polyline points="' + linia(s) + '" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + R + '" cy="' + Y(s[n - 1]).toFixed(1) + '" r="5" fill="var(--s1)"/>' +
+      '<rect x="' + (x0 - 5) + '" y="' + (y0 - 5) + '" width="10" height="10" transform="rotate(45 ' + x0 + ' ' + y0 + ')" fill="var(--accent)" stroke="var(--black)" stroke-width="2"/>' +
+      podpis(yb, 'S&amp;P 500', b[n - 1], 'var(--bench-text)') + podpis(ys, esc(p.ticker), s[n - 1], 'var(--s1)') +
+      '<text x="0" y="' + (H - 6) + '">' + FI.data(dni[0].d) + '</text>' +
+      '<text x="' + R + '" y="' + (H - 6) + '" text-anchor="end">' + FI.data(dni[n - 1].d) + '</text>';
+    var opis = FI.t('{t} od zakupu').replace('{t}', p.nazwa) + ': ' + FI.pct(s[n - 1]) + ', S&P 500 (PLN): ' + FI.pct(b[n - 1]);
+    var html = '<div class="mini"><div class="mini-head"><span class="label">' + esc(FI.t('Od zakupu, na tle S&P 500 (PLN)')) + '</span>' +
+      '<b>' + esc(FI.t('Różnica')) + ': ' + FI.pp(s[n - 1] - b[n - 1]) + '</b></div>' +
+      '<svg class="mini-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opis) + '">' + svg + '</svg>';
+    var ak = Math.abs(z.kurs), aw = Math.abs(z.waluta);
+    if (ak + aw >= 0.05) {
+      var kk = z.kurs < 0 ? 'var(--loss)' : 'var(--s1)', kw = z.waluta < 0 ? 'var(--loss)' : 'var(--s3)';
+      html += '<span class="label">' + esc(FI.t('Skąd ten wynik')) + '</span>' +
+        '<div class="mini-bar" aria-hidden="true"><span style="flex:' + ak + ' 1 0;background:' + kk + '"></span><span style="flex:' + aw + ' 1 0;background:' + kw + '"></span></div>' +
+        '<ul class="mini-split"><li><span class="dot" style="background:' + kk + '"></span>' + esc(FI.t('Kurs akcji')) + ' <b class="' + FI.lossClass(z.kurs) + '">' + FI.pct(z.kurs) + '</b></li>' +
+        '<li><span class="dot" style="background:' + kw + '"></span>' + esc(FI.t('Kurs dolara')) + ' <b class="' + FI.lossClass(z.waluta) + '">' + FI.pct(z.waluta) + '</b></li></ul>';
+    }
+    return html + '</div>';
+  }
+
   function rysujSpolki() {
     var lista = P.pozycje.slice().sort(function (a, b) {
       if (stan.sort === 'nazwa') return a.nazwa.localeCompare(b.nazwa, 'pl');
@@ -208,7 +259,7 @@
         '<span class="holding-ret"><strong class="' + FI.lossClass(p.zwrot) + '">' + FI.pct(p.zwrot) + '</strong><span class="tiny muted">' + FI.pln(p.wartosc_pln) + ' PLN</span></span>' +
         '<span class="chev" aria-hidden="true">' + (open ? '−' : '+') + '</span></button>' +
         (open ? '<div class="holding-detail"><div style="flex:999 1 420px"><span class="label">' + esc(FI.t(TEZA_PODPIS)) + '</span><p style="color:var(--ink-2)">' + esc(FI.t(t.tekst) || 'Brak opisu w transakcje.csv.') + '</p>' +
-          (t.data ? '<span class="small muted">' + esc(FI.t('W portfelu od {d}').replace('{d}', FI.data(t.data))) + '</span>' : '') + '</div>' +
+          (t.data ? '<span class="small muted">' + esc(FI.t('W portfelu od {d}').replace('{d}', FI.data(t.data))) + '</span>' : '') + wykresSpolki(p) + '</div>' +
           '<div style="flex:1 1 220px"><span class="label">' + esc(FI.t('Analiza')) + '</span><span class="small" style="color:var(--ink-2)">' + esc(p.autorzy || '[autorzy analizy]') + '</span>' + link + '</div></div>' : '') +
         '</li>';
     }).join('');

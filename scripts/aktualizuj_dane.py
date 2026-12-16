@@ -310,6 +310,9 @@ def policz(ustawienia, spolki, transakcje, kursy, fx, benchmark_symbol, teraz=No
         rozliczone.append(dict(t, dzien_rozliczenia=dzien, akcje=akcje, cena_usd=c, usdpln=k, wartosc_pln=akcje * c * k))
 
     seria, gotowka, pozycje, koszt = [], kapital, {}, {}
+    # Historia pozycji od pierwszego zakupu: dzień, kurs i dolar z tego dnia oraz zwrot w PLN w każdej sesji.
+    # Strona rysuje z niej mały wykres spółki na tle S&P 500 (benchmark bierze z pola "b" w serii).
+    wejscie, historia = {}, {}
     jednostki = None  # jednostki ETF-u, w których liczona jest gotówka
     b0 = None
     idx = 0
@@ -322,6 +325,9 @@ def policz(ustawienia, spolki, transakcje, kursy, fx, benchmark_symbol, teraz=No
         while idx < len(rozliczone) and rozliczone[idx]["dzien_rozliczenia"] == d:
             t = rozliczone[idx]
             if t["typ"] == "kupno":
+                if t["ticker"] not in pozycje:
+                    wejscie[t["ticker"]] = {"od": d, "cena": t["cena_usd"], "usd": t["usdpln"]}
+                    historia[t["ticker"]] = []
                 gotowka -= t["wartosc_pln"]
                 pozycje[t["ticker"]] = pozycje.get(t["ticker"], 0) + t["akcje"]
                 koszt[t["ticker"]] = koszt.get(t["ticker"], 0) + t["wartosc_pln"]
@@ -336,12 +342,16 @@ def policz(ustawienia, spolki, transakcje, kursy, fx, benchmark_symbol, teraz=No
                 if pozycje[t["ticker"]] < 1e-9:
                     pozycje.pop(t["ticker"])
                     koszt.pop(t["ticker"], None)
+                    wejscie.pop(t["ticker"], None)
+                    historia.pop(t["ticker"], None)
             idx += 1
         if gotowka < -0.005:
             raise ValueError(f"Transakcje z {d}: za mało gotówki w portfelu (brakuje {-gotowka:.2f} PLN)")
         if etf:
             jednostki = gotowka / wartosc_jednostki
         k = usd(d)
+        for tk, w0 in wejscie.items():
+            historia[tk].append(round((cena(tk, d) * k / (w0["cena"] * w0["usd"]) - 1) * 100, 2))
         wartosc = gotowka + sum(a * cena(tk, d) * k for tk, a in pozycje.items())
         b = bench[d] * k
         if b0 is None:
@@ -368,6 +378,14 @@ def policz(ustawienia, spolki, transakcje, kursy, fx, benchmark_symbol, teraz=No
             "waga": zaokr(wart / razem * 100, 2),
             "zwrot": zaokr((wart / koszt[tk] - 1) * 100, 2),
             "zmiana_dzienna": zaokr((c / cp - 1) * 100, 2) if poprzedni != ostatni else 0.0,
+            # Od pierwszego zakupu: zmiana kursu akcji w USD, zmiana kursu dolara i zwrot w PLN w kolejnych sesjach.
+            # Przy dokupieniu "zwrot" (liczony od kosztu) może się różnić od ostatniej wartości w "s".
+            "od_zakupu": {
+                "od": wejscie[tk]["od"].isoformat(),
+                "kurs": zaokr((c / wejscie[tk]["cena"] - 1) * 100),
+                "waluta": zaokr((k / wejscie[tk]["usd"] - 1) * 100),
+                "s": historia[tk],
+            },
         })
     lista.sort(key=lambda p: -p["wartosc_pln"])
 
