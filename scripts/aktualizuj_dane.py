@@ -151,7 +151,8 @@ def parsuj_yahoo(tekst, symbol):
         wynik = json.loads(tekst)["chart"]["result"][0]
         czasy = wynik["timestamp"]
         zamkniecia = wynik["indicators"]["quote"][0]["close"]
-        przesuniecie = wynik.get("meta", {}).get("gmtoffset", 0)
+        meta = wynik.get("meta") or {}
+        przesuniecie = meta.get("gmtoffset", 0)
     except (ValueError, KeyError, IndexError, TypeError):
         raise RuntimeError(f"Yahoo nie zwrócił danych dla {symbol}: {tekst[:120]!r}")
     dane = {}
@@ -159,6 +160,14 @@ def parsuj_yahoo(tekst, symbol):
         if c is not None:
             dzien = dt.datetime.fromtimestamp(t + przesuniecie, tz=dt.timezone.utc).date()
             dane[dzien] = round(float(c), 4)
+    # Yahoo bywa bez słupka z ostatniej sesji (16.12.2026 brakowało 15.12 dla wszystkich spółek z USA),
+    # ale w nagłówku odpowiedzi ma ostatni kurs i jego czas. Uzupełniamy nim brakujący dzień.
+    try:
+        dzien = dt.datetime.fromtimestamp(meta["regularMarketTime"] + przesuniecie, tz=dt.timezone.utc).date()
+        if dane and dzien > max(dane):
+            dane[dzien] = round(float(meta["regularMarketPrice"]), 4)
+    except (KeyError, TypeError, ValueError):
+        pass
     if not dane:
         raise RuntimeError(f"Yahoo zwrócił pustą serię dla {symbol}")
     return dane
@@ -525,6 +534,14 @@ def main(argv=None):
         bn, bk = NASDAQ_BENCHMARK.get(bsym, (None, "index"))
         kursy[bsym] = kursy_akcji(ustawienia["benchmark"].get("yahoo") or YAHOO_BENCHMARK.get(bsym, bsym),
                                   bsym, od, dzis, bn, bk, najswiezsze=True)
+        # Gdy któraś spółka z portfela albo benchmark kończy się wcześniej niż reszta, pytamy o nią wszystkie źródła.
+        w_portfelu = [s for s in spolki if s["ticker"] in tickery and s["stooq"] in kursy]
+        najnowsza = max(max(kursy[s["stooq"]]) for s in w_portfelu) if w_portfelu else max(kursy[bsym])
+        najnowsza = max(najnowsza, max(kursy[bsym]))
+        for s in w_portfelu:
+            if max(kursy[s["stooq"]]) < najnowsza:
+                kursy[s["stooq"]] = kursy_akcji(s.get("yahoo") or s["ticker"], s["stooq"], od, dzis,
+                                                s.get("nasdaq") or s["ticker"].replace("-", "."), najswiezsze=True)
         fx = kursy_nbp_usd(od, dzis)
 
     wynik = policz(ustawienia, spolki, transakcje, kursy, fx, bsym)

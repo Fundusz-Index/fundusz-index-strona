@@ -178,6 +178,17 @@ class TestPortfel(unittest.TestCase):
         finally:
             A.kursy_yahoo, A.kursy_nasdaq, A.kursy_stooq = stare
 
+    def test_yahoo_uzupelnia_ostatnia_sesje(self):
+        import json
+        t0 = int(dt.datetime(2026, 12, 14, 14, 30, tzinfo=dt.timezone.utc).timestamp())
+        t1 = int(dt.datetime(2026, 12, 15, 21, 0, tzinfo=dt.timezone.utc).timestamp())
+        odp = {"chart": {"result": [{"meta": {"gmtoffset": -18000, "regularMarketTime": t1, "regularMarketPrice": 150.5},
+                                     "timestamp": [t0, t0 + 86400],
+                                     "indicators": {"quote": [{"close": [141.0, None]}]}}]}}
+        self.assertEqual(A.parsuj_yahoo(json.dumps(odp), "FSLR"), {D(2026, 12, 14): 141.0, D(2026, 12, 15): 150.5})
+        odp["chart"]["result"][0]["meta"] = {"gmtoffset": -18000}
+        self.assertEqual(A.parsuj_yahoo(json.dumps(odp), "FSLR"), {D(2026, 12, 14): 141.0})
+
     def test_nie_cofa_danych(self):
         import json, tempfile
         with tempfile.TemporaryDirectory() as kat:
