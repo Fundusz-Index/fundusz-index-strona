@@ -152,7 +152,6 @@ window.FI_EN = {
 "Nasze spółki": "Our companies",
 "Nasze spółki, zmiana dzienna": "Our companies, daily change",
 "Nauka na prawdziwym rynku": "Learning on the real market",
-"Nazwy i znaki firm należą do ich właścicieli. Podajemy je tylko po to, żeby pokazać, gdzie pracują alumni koła.": "Company names and marks belong to their owners. We show them only to indicate where the club's alumni work.",
 "Newsletter": "Newsletter",
 "Nie udało się wczytać danych portfela. Odśwież stronę za chwilę.": "The portfolio data could not be loaded. Please refresh the page in a moment.",
 "Nie. Portfel jest wirtualny: 100 000 zł umownego kapitału.": "No. The portfolio is virtual: PLN 100,000 of notional capital.",

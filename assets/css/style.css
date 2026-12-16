@@ -211,7 +211,7 @@ tbody tr { border-top: 1px solid var(--line); }
 .mini-chart text { font-size: 14px; fill: var(--muted); }
 .mini-chart text.v { font-weight: 700; }
 .timeline { margin: 0; padding: 0; list-style: none; }
-.faq { border-top: 2px solid var(--ink); max-width: 860px; }
+.faq { border-top: 2px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 12px 4px; font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
