@@ -166,6 +166,29 @@ class TestPortfel(unittest.TestCase):
         finally:
             A.kursy_yahoo, A.kursy_stooq = stare, stare2
 
+    def test_benchmark_bierze_najswiezsze_zrodlo(self):
+        stare = A.kursy_yahoo, A.kursy_nasdaq, A.kursy_stooq
+        A.kursy_yahoo = lambda *a: {D(2026, 12, 14): 1.0}
+        A.kursy_nasdaq = lambda *a: {D(2026, 12, 14): 1.0, D(2026, 12, 15): 2.0}
+        A.kursy_stooq = lambda *a: (_ for _ in ()).throw(RuntimeError("blokada"))
+        try:
+            arg = ("^GSPC", "^spx", D(2026, 12, 1), D(2026, 12, 16), "SPX", "index")
+            self.assertEqual(max(A.kursy_akcji(*arg, najswiezsze=True)), D(2026, 12, 15))
+            self.assertEqual(max(A.kursy_akcji(*arg)), D(2026, 12, 14))
+        finally:
+            A.kursy_yahoo, A.kursy_nasdaq, A.kursy_stooq = stare
+
+    def test_nie_cofa_danych(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as kat:
+            plik = Path(kat) / "portfolio.json"
+            plik.write_text(json.dumps({"stan_na": "2026-12-15", "demo": False}), encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                A.sprawdz_cofniecie(plik, {"stan_na": "2026-12-14"})
+            A.sprawdz_cofniecie(plik, {"stan_na": "2026-12-15"})
+            A.sprawdz_cofniecie(plik, {"stan_na": "2026-12-16"})
+            A.sprawdz_cofniecie(Path(kat) / "brak.json", {"stan_na": "2026-12-14"})
+
     def test_plik_transakcji(self):
         t = A.wczytaj_transakcje()
         self.assertEqual(len(t), 5)

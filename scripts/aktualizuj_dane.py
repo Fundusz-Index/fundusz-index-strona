@@ -164,19 +164,30 @@ def parsuj_yahoo(tekst, symbol):
     return dane
 
 
-def kursy_akcji(symbol_yahoo, symbol_stooq, od, do, symbol_nasdaq=None, klasa="stocks"):
-    """Kolejno Yahoo, Nasdaq i Stooq. Błąd tylko wtedy, gdy wszystkie źródła zawiodą."""
-    bledy = []
+def kursy_akcji(symbol_yahoo, symbol_stooq, od, do, symbol_nasdaq=None, klasa="stocks", najswiezsze=False):
+    """Kolejno Yahoo, Nasdaq i Stooq. Błąd tylko wtedy, gdy wszystkie źródła zawiodą.
+
+    najswiezsze=True: pyta wszystkie źródła i bierze to, które ma najnowszą sesję (przy remisie wcześniejsze
+    z listy). Używane dla benchmarku, bo to on wyznacza sesje: 16.12.2026 Yahoo nie odpowiedział, Nasdaq
+    nie miał jeszcze sesji z 15.12 i strona cofnęła się o dzień, bez zakupu First Solar."""
+    bledy, najlepsze = [], None
     zrodla = [("Yahoo", lambda: kursy_yahoo(symbol_yahoo, od, do), symbol_yahoo)]
     if symbol_nasdaq:
         zrodla.append(("Nasdaq", lambda: kursy_nasdaq(symbol_nasdaq, od, do, klasa), symbol_nasdaq))
     zrodla.append(("Stooq", lambda: kursy_stooq(symbol_stooq, od, do), symbol_stooq))
     for nazwa, funkcja, sym in zrodla:
         try:
-            return funkcja()
+            dane = funkcja()
         except RuntimeError as e:
             bledy.append(f"{nazwa}: {e}")
             print(f"Uwaga: {nazwa} nie odpowiedział dla {sym}, próbuję dalej.", file=sys.stderr)
+            continue
+        if not najswiezsze:
+            return dane
+        if najlepsze is None or max(dane) > max(najlepsze):
+            najlepsze = dane
+    if najlepsze is not None:
+        return najlepsze
     raise RuntimeError("Nie udało się pobrać kursów. " + " | ".join(bledy))
 
 
@@ -460,6 +471,19 @@ def policz(ustawienia, spolki, transakcje, kursy, fx, benchmark_symbol, teraz=No
 
 # ---------- główna funkcja ----------
 
+def sprawdz_cofniecie(sciezka, wynik):
+    """Nie nadpisujemy danych starszymi: gdy źródło kursów nie ma jeszcze ostatniej sesji, zostaje stary plik."""
+    try:
+        stary = json.loads(Path(sciezka).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if stary.get("demo") or not stary.get("stan_na"):
+        return
+    if wynik["stan_na"] < stary["stan_na"]:
+        raise RuntimeError(f"Nowe dane kończą się {wynik['stan_na']}, a na stronie są już z {stary['stan_na']}. "
+                           "Źródło kursów nie ma jeszcze ostatniej sesji. Zostawiam obecny plik.")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demo", action="store_true", help="dane przykładowe z ostatniego roku, bez internetu")
@@ -499,11 +523,13 @@ def main(argv=None):
             time.sleep(1)
         bn, bk = NASDAQ_BENCHMARK.get(bsym, (None, "index"))
         kursy[bsym] = kursy_akcji(ustawienia["benchmark"].get("yahoo") or YAHOO_BENCHMARK.get(bsym, bsym),
-                                  bsym, od, dzis, bn, bk)
+                                  bsym, od, dzis, bn, bk, najswiezsze=True)
         fx = kursy_nbp_usd(od, dzis)
 
     wynik = policz(ustawienia, spolki, transakcje, kursy, fx, bsym)
     wynik["demo"] = a.demo
+    if not a.demo:
+        sprawdz_cofniecie(a.wyjscie, wynik)
     Path(a.wyjscie).write_text(json.dumps(wynik, ensure_ascii=False, indent=1), encoding="utf-8")
     pod = wynik["podsumowanie"]
     print(f"Zapisano {a.wyjscie}: stan na {wynik['stan_na']}, wartość {pod['wartosc_pln']:.0f} PLN, "
