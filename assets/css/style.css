@@ -503,3 +503,16 @@ main.links-page { max-width: 640px; gap: 28px; }
   .zakresy { width: 100%; flex-wrap: nowrap !important; gap: 4px !important; }
   .zakresy .seg { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 13px; }
 }
+
+/* Baner zgody na cookies (assets/js/zgoda.js): karta w lewym dolnym rogu, na telefonie na całą szerokość.
+   Oba przyciski wyglądają tak samo, żeby odmowa była równie łatwa jak zgoda. */
+.zgoda { position: fixed; left: 16px; bottom: 16px; z-index: 50; max-width: 440px; background: var(--inv-bg); color: var(--inv-ink); border: 1px solid var(--inv-line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.55; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }
+.zgoda[hidden] { display: none; }
+.zgoda p { margin: 0; }
+.zgoda a { color: var(--inv-ink); }
+.zgoda-przyciski { display: flex; gap: 10px; flex-wrap: wrap; }
+.zgoda-przyciski .btn { flex: 1 1 0; min-height: 40px; padding: 0 14px; font-size: 14px; color: var(--inv-ink); border-color: var(--inv-ink); }
+.link-button { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--band-ink); text-decoration: underline; cursor: pointer; }
+@media (max-width: 640px) {
+  .zgoda { left: 8px; right: 8px; bottom: 8px; max-width: none; }
+}

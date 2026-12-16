@@ -1,5 +1,5 @@
 /* Motyw jasny i ciemny: przycisk w prawym górnym rogu nagłówka, przed przełącznikiem języka. Domyślnie strona idzie za ustawieniem
-   systemu. Wybór działa tylko na bieżącej stronie: niczego nie zapisujemy w przeglądarce
+   systemu. Wybór działa tylko na bieżącej stronie: motywu nie zapisujemy w przeglądarce
    (polityka prywatności, pkt 7), więc po przejściu na inną stronę wraca motyw systemu. */
 (function () {
   'use strict';

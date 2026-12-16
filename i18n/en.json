@@ -332,7 +332,14 @@
   "Masz inne pytanie? Napisz na": "Have another question? Write to",
   "Alumni KNRK INDEX": "KNRK INDEX alumni",
   "Gdzie pracują alumni KNRK INDEX": "Where KNRK INDEX alumni work",
-  "Partnerzy funduszy VC, bankierzy inwestycyjni w Londynie i USA, dyrektorzy finansowi.": "Partners at VC funds, investment bankers in London and the US, chief financial officers."
+  "Partnerzy funduszy VC, bankierzy inwestycyjni w Londynie i USA, dyrektorzy finansowi.": "Partners at VC funds, investment bankers in London and the US, chief financial officers.",
+  "Pliki cookies": "Cookies",
+  "Statystyki odwiedzin": "Visit statistics",
+  "Chcemy wiedzieć, które analizy i artykuły czytacie i skąd do nas trafiacie. Jeśli się zgodzisz, użyjemy do tego Google Analytics i plików cookies. Bez zgody strona działa tak samo.": "We would like to know which analyses and articles you read and how you found us. If you agree, we will use Google Analytics and cookies for this. Without your consent the site works just the same.",
+  "Więcej w polityce prywatności": "More in our privacy policy (in Polish)",
+  "Nie zgadzam się": "I do not agree",
+  "Zgadzam się": "I agree",
+  "Ustawienia cookies": "Cookie settings"
  },
  "bez_zmian": [
   "@fundusz.index",

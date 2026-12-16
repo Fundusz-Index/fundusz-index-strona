@@ -203,7 +203,12 @@ Narożniki lekko zaokrąglone: 6 px dla przycisków i przełączników, 8 px dla
 
 ### Przełącznik motywu
 - W prawym górnym rogu nagłówka, na lewo od przełącznika języka (kolejność: motyw, EN, Kontakt): kwadratowy przycisk z obrysem jak przełącznik języka (44×44 px, na telefonie 40×40 px). Ikona słońca w trybie ciemnym, księżyca w jasnym, opis dla czytników „Włącz jasny motyw” / „Włącz ciemny motyw”.
-- Domyślnie strona idzie za ustawieniem systemu. Przycisk dokłada `assets/js/motyw.js`. Wybór działa tylko na bieżącej stronie: niczego nie zapisujemy w przeglądarce (polityka prywatności, pkt 7), więc na następnej stronie wraca motyw systemu.
+- Domyślnie strona idzie za ustawieniem systemu. Przycisk dokłada `assets/js/motyw.js`. Wybór działa tylko na bieżącej stronie: motywu nie zapisujemy w przeglądarce (polityka prywatności, pkt 7), więc na następnej stronie wraca motyw systemu.
+
+### Baner cookies
+- `assets/js/zgoda.js`, styl `.zgoda` na końcu `style.css`. Karta w lewym dolnym rogu (max. 440 px), na telefonie na całą szerokość u dołu. Kolory paneli `--inv-*`, ramka i cień, bez animacji.
+- Dwa przyciski tej samej wielkości i w tym samym stylu („Nie zgadzam się”, „Zgadzam się”), żeby odmowa była równie łatwa jak zgoda. Nie wyróżniaj zgody kolorem.
+- Pokazuje się tylko przy pierwszej wizycie. W stopce link-przycisk „Ustawienia cookies” (`.link-button`) przed „Regulaminem newslettera”.
 
 ### Pasek kursów
 - Dolna część nagłówka strony głównej (to samo tło pasa), oddzielona cienką linią. Etykieta „Nasze spółki” z żółtym kwadratem przy lewej krawędzi ekranu. Pasek zajmuje całą szerokość. Bez osobnego tła.

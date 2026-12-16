@@ -151,6 +151,6 @@ Pełna lista w `CLAUDE.md`. Najważniejsze:
 - Na stronach HTML nie ma ocen „kupuj/trzymaj” ani cen docelowych. Raporty PDF są w wersji autorów.
 - Zdjęcia i nazwiska członków tylko za zgodą. Zawsze „portfel wirtualny”, nigdy „modelowy”.
 - Krótkie zdania, naturalny język, bez długich myślników.
-- Dodanie analityki, osadzonych filmów lub zewnętrznych czcionek wymaga zmiany polityki prywatności i banera cookies. Dziś strona niczego nie śledzi i nic nie zapisuje w przeglądarce.
+- Statystyki odwiedzin: Google Analytics 4 (konto Google funduszindex@knrkindex.pl, usługa „fundusz.knrkindex.pl”, identyfikator G-WS6KYTRWQF), ładowane dopiero po zgodzie w banerze (`assets/js/zgoda.js`). Wybór siedzi w ciasteczku `fi_zgoda` na 12 miesięcy, link „Ustawienia cookies” w stopce otwiera baner ponownie. Każdy nowy skrypt zewnętrzny, osadzony film albo zewnętrzna czcionka wymaga zmiany polityki prywatności (pkt 7) i wpięcia w ten sam baner.
 
 Kontakt funduszu: funduszindex@knrkindex.pl. Opiekun techniczny strony w zarządzie: Szymon Jakubowski (2026).
