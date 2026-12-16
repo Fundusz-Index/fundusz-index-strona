@@ -205,7 +205,7 @@ tbody tr { border-top: 1px solid var(--line); }
 .chev { width: 20px; text-align: center; font-size: 20px; }
 .holding-detail { padding: 4px 4px 20px 60px; display: flex; flex-wrap: wrap; gap: 16px 32px; }
 .holding-detail > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.mini { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; max-width: 420px; }
+.mini { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .mini-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; font-size: 14px; }
 .mini-chart { display: block; width: 100%; height: auto; margin-bottom: 6px; overflow: visible; }
 .mini-chart text { font-size: 14px; fill: var(--muted); }

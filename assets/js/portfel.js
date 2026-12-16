@@ -201,7 +201,8 @@
     var dni = P.seria.slice(i0), n = Math.min(z.s.length, dni.length);
     if (n < 2) return '';
     var s = z.s.slice(0, n), b = dni.slice(0, n).map(function (x) { return (x.b / dni[0].b - 1) * 100; });
-    var W = 360, H = 172, L = 6, R = 246, T = 14, B = 134;
+    /* Telefon: 360 px, komputer: szeroki i niski, na całą szerokość kolumny z tezą. Tekst 14 px w obu. */
+    var W = WASKI ? 360 : 800, H = WASKI ? 172 : 210, L = 6, R = W - 114, T = 14, B = H - 38;
     var lo = Math.min(0, Math.min.apply(null, s), Math.min.apply(null, b));
     var hi = Math.max(0, Math.max.apply(null, s), Math.max.apply(null, b));
     if (hi - lo < 1) hi = lo + 1;
