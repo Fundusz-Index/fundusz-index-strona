@@ -211,6 +211,16 @@ tbody tr { border-top: 1px solid var(--line); }
 .mini-chart text { font-size: 14px; fill: var(--muted); }
 .mini-chart text.v { font-weight: 700; }
 .timeline { margin: 0; padding: 0; list-style: none; }
+.faq { border-top: 2px solid var(--ink); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 12px 4px; font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 20px; font-weight: 400; width: 20px; text-align: center; flex: none; }
+.faq details[open] summary::after { content: "−"; }
+.faq p { margin: 0; padding: 0 40px 18px 4px; color: var(--ink-2); max-width: 70ch; }
+.alumni { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.alumni li { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 76px; padding: 12px; background: var(--surface); border-radius: var(--radius); text-align: center; font-size: 16px; line-height: 1.25; }
+.alumni svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
 .timeline > li { display: grid; grid-template-columns: 110px 22px minmax(0, 1fr); gap: 0 14px; }
 .tl-mark { display: flex; flex-direction: column; align-items: center; }
 .tl-mark i { width: 14px; height: 14px; border-radius: 7px; background: var(--ink); margin-top: 4px; }
