@@ -1,41 +1,41 @@
 {
- "zaktualizowano": "2026-12-16T02:55+00:00",
- "stan_na": "2026-12-15",
+ "zaktualizowano": "2026-12-16T09:55+00:00",
+ "stan_na": "2026-12-14",
  "kapital_startowy_pln": 100000.0,
  "data_startu": "2026-01-13",
  "benchmark": "S&P 500",
- "kurs_usdpln": 4.1515,
+ "kurs_usdpln": 4.1458,
  "podsumowanie": {
-  "wartosc_pln": 113536.7,
-  "gotowka_pln": 36975.76,
-  "gotowka_waga": 32.57,
-  "zwrot_od_startu": 13.54,
-  "benchmark_od_startu": 13.89,
-  "zmiana_dzienna": 0.14,
-  "benchmark_zmiana_dzienna": -1.3,
-  "liczba_pozycji": 5
+  "wartosc_pln": 113380.81,
+  "gotowka_pln": 53801.79,
+  "gotowka_waga": 47.45,
+  "zwrot_od_startu": 13.38,
+  "benchmark_od_startu": 15.24,
+  "zmiana_dzienna": 0.27,
+  "benchmark_zmiana_dzienna": -1.15,
+  "liczba_pozycji": 4
  },
  "okresy": {
   "1M": {
-   "f": 0.92,
-   "b": -5.03
+   "f": 0.78,
+   "b": -3.91
   },
   "3M": {
-   "f": 3.52,
-   "b": 0.16
+   "f": 3.54,
+   "b": 1.05
   },
   "6M": {
-   "f": 7.47,
-   "b": 4.13
+   "f": 7.33,
+   "b": 4.77
   },
   "YTD": {
-   "f": 13.54,
-   "b": 13.89
+   "f": 13.38,
+   "b": 15.24
   },
   "1R": null,
   "start": {
-   "f": 13.54,
-   "b": 13.89
+   "f": 13.38,
+   "b": 15.24
   }
  },
  "pozycje": [
@@ -49,15 +49,15 @@
    "autorzy": "Mikołaj Bujacz, Hubert Kamiński, Kacper Ziętek",
    "liczba_akcji": 23.464,
    "kurs_usd": 196.88,
-   "wartosc_pln": 19178.28,
+   "wartosc_pln": 19151.94,
    "koszt_pln": 16000.0,
    "waga": 16.89,
-   "zwrot": 19.86,
-   "zmiana_dzienna": 0.0,
+   "zwrot": 19.7,
+   "zmiana_dzienna": -0.8,
    "od_zakupu": {
     "od": "2026-06-02",
     "kurs": 4.97,
-    "waluta": 14.18,
+    "waluta": 14.03,
     "s": [
      0.0,
      1.69,
@@ -194,32 +194,7 @@
      27.56,
      26.21,
      20.28,
-     19.7,
-     19.86
-    ]
-   }
-  },
-  {
-   "ticker": "FSLR",
-   "nazwa": "First Solar",
-   "sektor": "Technologia",
-   "opis": "panele słoneczne",
-   "analiza": "analizy/fslr.html",
-   "raport": "pliki/analizy/fundusz-index-fslr-2026-11.pdf",
-   "autorzy": "Radosław Bobeł, Wiktor Kaczor, Mikołaj Małek, Kacper Ziętek",
-   "liczba_akcji": 28.3958,
-   "kurs_usd": 143.36,
-   "wartosc_pln": 16900.0,
-   "koszt_pln": 16900.0,
-   "waga": 14.89,
-   "zwrot": 0.0,
-   "zmiana_dzienna": 0.0,
-   "od_zakupu": {
-    "od": "2026-12-15",
-    "kurs": 0.0,
-    "waluta": 0.0,
-    "s": [
-     0.0
+     19.7
     ]
    }
   },
@@ -233,15 +208,15 @@
    "autorzy": "Szymon Jakubowski, Wojciech Łopatecki, Mikołaj Małek",
    "liczba_akcji": 57.0172,
    "kurs_usd": 69.6,
-   "wartosc_pln": 16474.8,
+   "wartosc_pln": 16452.18,
    "koszt_pln": 15000.0,
    "waga": 14.51,
-   "zwrot": 9.83,
-   "zmiana_dzienna": 0.0,
+   "zwrot": 9.68,
+   "zmiana_dzienna": 1.4,
    "od_zakupu": {
     "od": "2026-02-24",
     "kurs": -5.31,
-    "waluta": 15.99,
+    "waluta": 15.83,
     "s": [
      0.0,
      0.62,
@@ -446,8 +421,7 @@
      14.18,
      10.84,
      7.82,
-     9.68,
-     9.83
+     9.68
     ]
    }
   },
@@ -461,15 +435,15 @@
    "autorzy": "Michał Bożek, Krzysztof Paś",
    "liczba_akcji": 4.5463,
    "kurs_usd": 638.39,
-   "wartosc_pln": 12048.97,
+   "wartosc_pln": 12032.43,
    "koszt_pln": 11000.0,
    "waga": 10.61,
-   "zwrot": 9.54,
-   "zmiana_dzienna": 0.0,
+   "zwrot": 9.39,
+   "zmiana_dzienna": -0.17,
    "od_zakupu": {
     "od": "2026-01-13",
     "kurs": -4.8,
-    "waluta": 15.05,
+    "waluta": 14.9,
     "s": [
      0.0,
      -1.31,
@@ -702,8 +676,7 @@
      12.92,
      6.87,
      9.22,
-     9.39,
-     9.54
+     9.39
     ]
    }
   },
@@ -717,15 +690,15 @@
    "autorzy": "Filip Timofiejczuk, Paweł Osiński, Jakub Kochański",
    "liczba_akcji": 10.8054,
    "kurs_usd": 266.59,
-   "wartosc_pln": 11958.89,
+   "wartosc_pln": 11942.47,
    "koszt_pln": 13000.0,
    "waga": 10.53,
-   "zwrot": -8.01,
-   "zmiana_dzienna": 0.0,
+   "zwrot": -8.13,
+   "zmiana_dzienna": -0.84,
    "od_zakupu": {
     "od": "2026-01-15",
     "kurs": -19.89,
-    "waluta": 14.83,
+    "waluta": 14.67,
     "s": [
      0.0,
      -0.31,
@@ -956,8 +929,7 @@
      -3.81,
      -7.39,
      -7.65,
-     -8.13,
-     -8.01
+     -8.13
     ]
    }
   }
@@ -966,30 +938,25 @@
   "ticker": "IB01",
   "nazwa": "iShares $ Treasury Bond 0-1yr UCITS ETF",
   "opis": "obligacje skarbowe USA do roku",
-  "jednostki": 72.435,
+  "jednostki": 105.5418,
   "kurs_usd": 122.96,
-  "zmiana_dzienna": 0.0
+  "zmiana_dzienna": -0.02
  },
  "obserwowane": [
   {
    "ticker": "AMD",
    "nazwa": "Advanced Micro Devices",
    "kurs_usd": 408.5,
-   "zmiana_dzienna": 0.0
+   "zmiana_dzienna": -2.8
+  },
+  {
+   "ticker": "FSLR",
+   "nazwa": "First Solar",
+   "kurs_usd": 143.36,
+   "zmiana_dzienna": -0.83
   }
  ],
  "transakcje": [
-  {
-   "data": "2026-12-15",
-   "rozliczono": "2026-12-15",
-   "typ": "kupno",
-   "ticker": "FSLR",
-   "nazwa": "First Solar",
-   "sektor": "Technologia",
-   "kwota_pln": 16900.0,
-   "liczba_akcji": 28.3958,
-   "uzasadnienie": "Kurs zakłada, że po wygaśnięciu ulgi Section 45X w 2032 r. spółka straci większość rentowności. Zakontraktowany backlog 44,0 GW, własna technologia cienkowarstwowa CdTe, ok. 80% mocy w USA od 2027 r. i cła na import z Azji wspierają marże także bez ulgi. Model DCF daje 180,38 USD na akcję przy kursie 149,77 USD z 27.11.2026."
-  },
   {
    "data": "2026-06-02",
    "rozliczono": "2026-06-02",
@@ -3460,18 +3427,6 @@
     "GOOGL": 10.5,
     "WMB": 14.5,
     "CVX": 16.9
-   }
-  },
-  {
-   "d": "2026-12-15",
-   "f": 113536.7,
-   "b": 113893.02,
-   "w": {
-    "EME": 10.6,
-    "GOOGL": 10.5,
-    "WMB": 14.5,
-    "CVX": 16.9,
-    "FSLR": 14.9
    }
   }
  ],
