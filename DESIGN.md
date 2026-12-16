@@ -206,7 +206,7 @@ Narożniki lekko zaokrąglone: 6 px dla przycisków i przełączników, 8 px dla
 - Domyślnie strona idzie za ustawieniem systemu. Przycisk dokłada `assets/js/motyw.js`. Wybór działa tylko na bieżącej stronie: motywu nie zapisujemy w przeglądarce (polityka prywatności, pkt 7), więc na następnej stronie wraca motyw systemu.
 
 ### Baner cookies
-- `assets/js/zgoda.js`, styl `.zgoda` na końcu `style.css`. Karta w lewym dolnym rogu (max. 440 px), na telefonie na całą szerokość u dołu. Kolory paneli `--inv-*`, ramka i cień, bez animacji.
+- `assets/js/zgoda.js`, styl `.zgoda` na końcu `style.css`. Pas wyśrodkowany u dołu ekranu (do 880 px szerokości), tekst po lewej, przyciski po prawej; do 720 px na całą szerokość, przyciski pod tekstem. Bez okna na środku ekranu i bez przyciemniania strony (decyzja Szymona z 16.12.2026). Kolory paneli `--inv-*`, ramka i cień, bez animacji.
 - Dwa przyciski tej samej wielkości i w tym samym stylu („Nie zgadzam się”, „Zgadzam się”), żeby odmowa była równie łatwa jak zgoda. Nie wyróżniaj zgody kolorem.
 - Pokazuje się tylko przy pierwszej wizycie. W stopce link-przycisk „Ustawienia cookies” (`.link-button`) przed „Regulaminem newslettera”.
 

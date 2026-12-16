@@ -504,15 +504,18 @@ main.links-page { max-width: 640px; gap: 28px; }
   .zakresy .seg { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 13px; }
 }
 
-/* Baner zgody na cookies (assets/js/zgoda.js): karta w lewym dolnym rogu, na telefonie na całą szerokość.
+/* Baner zgody na cookies (assets/js/zgoda.js): pas wyśrodkowany u dołu ekranu, tekst po lewej, przyciski po prawej.
+   Na telefonie na całą szerokość, przyciski pod tekstem. Nie zasłania strony i nie blokuje przewijania.
    Oba przyciski wyglądają tak samo, żeby odmowa była równie łatwa jak zgoda. */
-.zgoda { position: fixed; left: 16px; bottom: 16px; z-index: 50; max-width: 440px; background: var(--inv-bg); color: var(--inv-ink); border: 1px solid var(--inv-line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.55; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }
+.zgoda { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; width: min(880px, calc(100% - 32px)); background: var(--inv-bg); color: var(--inv-ink); border: 1px solid var(--inv-line); border-radius: var(--radius); padding: 18px 24px; display: flex; align-items: center; gap: 24px; font-size: 14px; line-height: 1.55; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }
 .zgoda[hidden] { display: none; }
-.zgoda p { margin: 0; }
+.zgoda p { margin: 0; flex: 1 1 auto; }
 .zgoda a { color: var(--inv-ink); }
-.zgoda-przyciski { display: flex; gap: 10px; flex-wrap: wrap; }
-.zgoda-przyciski .btn { flex: 1 1 0; min-height: 40px; padding: 0 14px; font-size: 14px; color: var(--inv-ink); border-color: var(--inv-ink); }
+.zgoda-przyciski { display: flex; gap: 10px; flex: 0 0 auto; }
+.zgoda-przyciski .btn { min-width: 150px; min-height: 40px; padding: 0 16px; font-size: 14px; color: var(--inv-ink); border-color: var(--inv-ink); }
 .link-button { background: none; border: 0; padding: 6px 0; font: inherit; color: var(--band-ink); text-decoration: underline; cursor: pointer; }
-@media (max-width: 640px) {
-  .zgoda { left: 8px; right: 8px; bottom: 8px; max-width: none; }
+@media (max-width: 720px) {
+  .zgoda { bottom: 8px; width: calc(100% - 16px); flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 18px; }
+  .zgoda-przyciski .btn { flex: 1 1 0; min-width: 0; }
 }
+
