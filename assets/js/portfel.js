@@ -191,7 +191,7 @@
   }
 
   /* Mały wykres w rozwinięciu spółki: zwrot w PLN od pierwszego zakupu na tle S&P 500 z tego samego dnia.
-     Dane: pole od_zakupu przy pozycji (portfolio.json), benchmark z pola b w P.seria. Bez ręcznych wpisów. */
+     Dane: pole od_zakupu.s przy pozycji (portfolio.json), benchmark z pola b w P.seria. Bez ręcznych wpisów. */
   function wykresSpolki(p) {
     var z = p.od_zakupu;
     if (!z || !z.s || z.s.length < 2) return '';
@@ -231,14 +231,6 @@
     var html = '<div class="mini"><div class="mini-head"><span class="label">' + esc(FI.t('Od zakupu, na tle S&P 500 (PLN)')) + '</span>' +
       '<b>' + esc(FI.t('Różnica')) + ': ' + FI.pp(s[n - 1] - b[n - 1]) + '</b></div>' +
       '<svg class="mini-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opis) + '">' + svg + '</svg>';
-    var ak = Math.abs(z.kurs), aw = Math.abs(z.waluta);
-    if (ak + aw >= 0.05) {
-      var kk = z.kurs < 0 ? 'var(--loss)' : 'var(--s1)', kw = z.waluta < 0 ? 'var(--loss)' : 'var(--s3)';
-      html += '<span class="label">' + esc(FI.t('Skąd ten wynik')) + '</span>' +
-        '<div class="mini-bar" aria-hidden="true"><span style="flex:' + ak + ' 1 0;background:' + kk + '"></span><span style="flex:' + aw + ' 1 0;background:' + kw + '"></span></div>' +
-        '<ul class="mini-split"><li><span class="dot" style="background:' + kk + '"></span>' + esc(FI.t('Kurs akcji')) + ' <b class="' + FI.lossClass(z.kurs) + '">' + FI.pct(z.kurs) + '</b></li>' +
-        '<li><span class="dot" style="background:' + kw + '"></span>' + esc(FI.t('Kurs dolara')) + ' <b class="' + FI.lossClass(z.waluta) + '">' + FI.pct(z.waluta) + '</b></li></ul>';
-    }
     return html + '</div>';
   }
 

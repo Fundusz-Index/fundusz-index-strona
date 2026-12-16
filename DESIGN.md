@@ -221,7 +221,7 @@ Narożniki lekko zaokrąglone: 6 px dla przycisków i przełączników, 8 px dla
 - W rozwinięciu spółki w „Dlaczego mamy te spółki”, pod tezą. Mała wersja wykresu portfela: linia spółki (`--s1`, 3 px) i linia S&P 500 (`--bench`, 2 px), obie od zera w dniu pierwszego zakupu, w złotych. Podpisy z wynikiem przy końcach linii, bez legendy, bez siatki, bez dymka.
 - Żółty romb z czarną ramką stoi na początku: to dzień zakupu. Nad wykresem różnica wobec indeksu w punktach procentowych.
 - Każda spółka ma własną skalę. Wykres zajmuje całą szerokość kolumny z tezą: na komputerze `viewBox` 800×210, na telefonie 360×172, tekst 14 px w obu.
-- Pod wykresem pasek „Skąd ten wynik”: zmiana kursu akcji (`--s1`) i kursu dolara (`--s3`), ujemna część w `--loss`. Bez dywidend, bo wyniki ich nie liczą.
+- Sam wykres, bez rozbicia wyniku na kurs akcji i kurs dolara pod spodem.
 - Wykres rysuje się sam z `portfolio.json`. Nie dodajemy do niego niczego, co trzeba by wpisywać ręcznie (wydarzeń, komentarzy).
 
 ### Wykres wyceny
