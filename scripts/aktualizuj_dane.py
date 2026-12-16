@@ -182,6 +182,7 @@ def kursy_akcji(symbol_yahoo, symbol_stooq, od, do, symbol_nasdaq=None, klasa="s
             bledy.append(f"{nazwa}: {e}")
             print(f"Uwaga: {nazwa} nie odpowiedział dla {sym}, próbuję dalej.", file=sys.stderr)
             continue
+        print(f"Kursy {sym}: {nazwa}, ostatnia sesja {max(dane)}")
         if not najswiezsze:
             return dane
         if najlepsze is None or max(dane) > max(najlepsze):
