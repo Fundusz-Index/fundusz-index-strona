@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jak dostać kredyt z oprocentowaniem zbliżonym do stopy zwrotu wolnej od ryzyka, czyli jak działa box-spread · Artykuły · Fundusz Index</title>
+<meta name="description" content="Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fundusz Index">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Jak dostać kredyt z oprocentowaniem zbliżonym do stopy zwrotu wolnej od ryzyka, czyli jak działa box-spread">
+<meta property="og:description" content="Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?">
+<meta property="og:url" content="https://fundusz.knrkindex.pl/artykuly/2026-12-box-spread.html">
+<link rel="canonical" href="https://fundusz.knrkindex.pl/artykuly/2026-12-box-spread.html">
+<link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/artykuly/2026-12-box-spread.html">
+<link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/artykuly/2026-12-box-spread.html">
+<link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/artykuly/2026-12-box-spread.html">
+<meta property="og:image" content="https://fundusz.knrkindex.pl/assets/img/og/artykul-2026-12-box-spread.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:author" content="Tomasz Noga">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/style.css?v=a919ca84">
+<script src="../assets/js/motyw.js?v=e9b4ca00" defer></script>
+<script src="../assets/js/zgoda.js?v=7bcfa462" defer></script>
+<script src="../assets/js/wspolne.js?v=97ef463a" defer></script>
+<script src="../assets/js/dokumenty.js?v=1779b7c8" defer></script>
+</head>
+<body data-base="../">
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="../index.html" aria-label="Fundusz Index, strona główna"><svg viewBox="0 0 1113.91 256" aria-hidden="true"><use href="../assets/img/ikony.svg#logo"></use></svg></a>
+<nav class="nav" aria-label="Menu główne">
+<a href="../index.html">Start</a>
+<a href="../portfel.html">Portfel</a>
+<a href="../analizy.html">Analizy</a>
+<a href="../artykuly.html" aria-current="page">Artykuły</a>
+<a href="../o-funduszu.html">O funduszu</a>
+</nav>
+<div class="header-tools"><a class="lang-switch" href="../en/artykuly/2026-12-box-spread.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn btn-primary" href="../o-funduszu.html#kontakt">Kontakt</a></div>
+</div>
+</header>
+
+<main id="tresc" class="wrap legal-page">
+<header class="art-head">
+<nav aria-label="Ścieżka" class="small muted"><a href="../artykuly.html">Artykuły</a> / Edukacja</nav>
+<h1>Jak dostać kredyt z oprocentowaniem zbliżonym do stopy zwrotu wolnej od ryzyka, czyli jak działa box-spread</h1>
+<p class="lead">Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?</p>
+<dl class="doc-facts">
+<div><dt>Autor</dt><dd>Tomasz Noga</dd></div>
+<div><dt>Opublikowano</dt><dd>17.12.2026</dd></div>
+<div><dt>Czas czytania</dt><dd>ok. 5 minut</dd></div>
+</dl>
+</header>
+
+<div class="legal">
+<nav class="legal-toc" aria-label="W tym artykule">
+<p class="label">W tym artykule</p>
+<ol>
+<li><a href="#pozyczanie-pieniedzy-za-pomoca-rynku-opcyjnego">Pożyczanie pieniędzy za pomocą rynku opcyjnego</a></li>
+<li><a href="#dlaczego-to-moze-byc-lepsze-od-kredytu">Dlaczego to może być lepsze od kredytu?</a></li>
+<li><a href="#jak-to-wlasciwie-dziala">Jak to właściwie działa?</a></li>
+<li><a href="#praktyczne-zastosowanie">Praktyczne zastosowanie</a></li>
+<li><a href="#na-co-trzeba-uwazac-i-jakie-sa-ryzyka">Na co trzeba uważać i jakie są ryzyka?</a></li>
+<li><a href="#czy-to-moze-byc-realna-alternatywa">Czy to może być realną alternatywą?</a></li>
+</ol>
+</nav>
+
+<article class="art-body">
+<h2 id="pozyczanie-pieniedzy-za-pomoca-rynku-opcyjnego">Pożyczanie pieniędzy za pomocą rynku opcyjnego</h2>
+<p>Box-spread to jedna z najpotężniejszych strategii opcyjnych, za pomocą której jesteśmy w stanie „pożyczyć” pieniądze bezpośrednio od rynku. Strategia ta jest stosowana głównie przez fundusze hedgingowe, animatorów rynku lub firmy zajmujące się tradingiem, ale inwestor indywidualny również może stać się potencjalnym beneficjentem tego zagrania.</p>
+<h2 id="dlaczego-to-moze-byc-lepsze-od-kredytu">Dlaczego to może być lepsze od kredytu?</h2>
+<p>Weźmy taki hipotetyczny przykład (założenia: brak różnic kursowych, brak kosztów transakcyjnych): Janek ma 30 lat, 50 tys. zł w gotówce i 300 tys. zł w papierach wartościowych. Marzy mu się samochód, który kosztuje 150 tys. zł. Ma już 50 tys. w gotówce więc do pełnej sumy brakuje mu jeszcze 100 tys. złotych. Janek nie chce sprzedawać swoich inwestycji, w związku z tym rozważa finansowanie za pomocą kredytu samochodowego lub box-spreada.</p>
+<p>Zakładając trzyletni kredyt, o oprocentowaniu 8% nominalnie rocznie, łączna wartość odsetek będzie wynosić 12 811 zł. Natomiast przy finansowaniu za pomocą box-spreada o stopie 5,33% efektywnie rocznie, łączna kwota odsetek wyniesie 16 857 zł. Na pierwszy rzut oka box-spread wydaje się opcją droższą. Aby jednak poprawnie porównać rozwiązania, należy zdyskontować wszystkie przepływy pieniężne do wartości bieżącej. Przyjmując stopę dyskontową na poziomie 5,33% efektywnie rocznie, czyli równą stopie finansowania przez opcje, wartość bieżąca kredytu wynosi 104 237,04 zł. W przypadku box-spreada wartość bieżąca zobowiązania wynosi 100 000 zł.</p>
+<p>Oznacza to, że przy przyjętej stopie dyskontowej finansowanie za pomocą box-spreada ma niższą wartość bieżącą spłaty o 4 237,04 zł. Różnica ta wynika natomiast z przyjętego modelu wyceny, a nie bezwarunkowych oszczędności. Obliczenia przedstawia poniższa tabela:</p>
+<div class="table-box">
+<table>
+<thead><tr><th scope="col">Pozycja</th><th scope="col">Kredyt samochodowy</th><th scope="col">Short box spread</th></tr></thead>
+<tbody>
+<tr><td>Kwota otrzymana dziś</td><td>100 000 zł</td><td>100 000 zł</td></tr>
+<tr><td>Oprocentowanie / stopa implikowana</td><td>8% nominalnie rocznie</td><td>5,33% efektywnie rocznie</td></tr>
+<tr><td>Spłata</td><td>36 rat po 3 133,64 zł</td><td>Jedna spłata na koniec: 116 857,41 zł</td></tr>
+<tr><td>Łączna kwota spłat</td><td>112 810,92 zł</td><td>116 857,41 zł</td></tr>
+<tr><td>Łączne odsetki / koszt nominalny</td><td>12 810,92 zł</td><td>16 857,41 zł</td></tr>
+<tr><td>Wartość bieżąca spłat przy 5,33% efektywnie rocznie</td><td>104 237,04 zł</td><td>100 000,00 zł</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dodatkową zaletą box-spreadu może być możliwość rozliczenia straty podatkowej. Jeśli transakcja zakończy się stratą, inwestor może ją odliczyć od dochodów z kapitałów pieniężnych. Nierozliczoną stratę można co do zasady rozliczyć w ciągu pięciu kolejnych lat podatkowych, obniżając w ten sposób przyszły podatek.</p>
+<h2 id="jak-to-wlasciwie-dziala">Jak to właściwie działa?</h2>
+<p>Box-spready nie są dobrze znane nawet niektórym profesjonalistom, jednak ich mechanizm został opisany już wiele lat temu. Do zbudowania box-spreadu będziemy potrzebowali dwóch narzędzi: opcji call oraz opcji put. Opcja call to nic innego jak prawo do kupna (pozycja długa) lub zobowiązanie do sprzedaży (pozycja krótka) jakiegoś instrumentu finansowego po z góry określonej cenie, w określonym terminie. Opcja put to pozycja odwrotna, czyli prawo do sprzedaży (pozycja długa) i zobowiązanie do kupna (pozycja krótka). Profile wypłat tych opcji znajdują się na wykresach poniżej:</p>
+<figure class="fig">
+<figcaption><span class="label">Wykres 1</span><b>Profile wypłat opcji call i put</b></figcaption>
+<div class="fig-grid" role="img" aria-label="Długa pozycja w opcji call z ceną wykonania 100 i premią 6 traci 6 poniżej ceny 100, a powyżej niej zyskuje wraz ze wzrostem ceny. Długa pozycja w opcji put z ceną wykonania 100 i premią 4 zyskuje przy spadku ceny poniżej 100, a powyżej niej traci 4.">
+<div><p class="fig-t">Long call (K = 100, premia = 6)</p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-base" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l1" d="M46.0 168.8 L196.0 168.8 L346.0 28.8"/><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+<div><p class="fig-t">Long put (K = 100, premia = 4)</p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-base" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l1" d="M46.0 23.2 L196.0 163.2 L346.0 163.2"/><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+</div>
+<p class="fig-note">Oś pozioma: cena instrumentu bazowego w dniu wygaśnięcia. Oś pionowa: zysk lub strata. Opracowanie na podstawie wykresów autora.</p>
+</figure>
+<p>Za pomocą tych dwóch opcji możemy tworzyć różne profile wypłat, na przykład: jeżeli kupimy jedną opcję call i sprzedamy jedną opcję put to uzyskamy syntetyczną pozycję długą. Jeżeli natomiast sprzedamy opcje call i kupimy opcje put to powstanie nam syntetyczna pozycja krótka. Łącząc ze sobą te dwie pozycje otrzymamy short box spread:</p>
+<figure class="fig">
+<figcaption><span class="label">Wykres 2</span><b>Short box spread (100–110): cztery opcje</b></figcaption>
+<p class="chart-legend"><span><i class="wyk-k wyk-linia"></i>Opcja call</span><span><i class="wyk-k wyk-przer"></i>Opcja put</span></p>
+<div class="fig-grid" role="img" aria-label="Przy cenie wykonania 100 sprzedana opcja call i kupiona opcja put. Przy cenie wykonania 110 kupiona opcja call i sprzedana opcja put.">
+<div><p class="fig-t">Cena wykonania 100: short call i long put</p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-grid" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">−40</text><line class="w-grid" x1="38" x2="354" y1="124.0" y2="124.0"/><text x="31" y="129.0" text-anchor="end">−20</text><line class="w-base" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="68.0" y2="68.0"/><text x="31" y="73.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l2" d="M46.0 31.6 L196.0 101.6 L346.0 101.6"/><path class="w-l1" d="M46.0 87.6 L196.0 87.6 L346.0 157.6"/><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+<div><p class="fig-t">Cena wykonania 110: long call i short put</p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-grid" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">−40</text><line class="w-grid" x1="38" x2="354" y1="124.0" y2="124.0"/><text x="31" y="129.0" text-anchor="end">−20</text><line class="w-base" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="68.0" y2="68.0"/><text x="31" y="73.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l2" d="M46.0 168.8 L226.0 84.8 L346.0 84.8"/><path class="w-l1" d="M46.0 98.8 L226.0 98.8 L346.0 42.8"/><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+</div>
+<p class="fig-note">Oś pozioma: cena instrumentu bazowego w dniu wygaśnięcia. Oś pionowa: zysk lub strata. Premie w przykładzie: call 100 = 6, put 100 = 4, call 110 = 2, put 110 = 8.</p>
+</figure>
+<figure class="fig">
+<figcaption><span class="label">Wykres 3</span><b>Short box spread (100–110): wynik całej strategii</b></figcaption>
+<div class="fig-grid" role="img" aria-label="Syntetyczna pozycja krótka traci wraz ze wzrostem ceny, a syntetyczna pozycja długa zyskuje o tyle samo. Wynik całej strategii jest stały i wynosi minus 2 przy każdej cenie instrumentu bazowego.">
+<div><p class="fig-t">Dwie pozycje syntetyczne</p><p class="chart-legend"><span><i class="wyk-k wyk-linia"></i>Krótka (K = 100)</span><span><i class="wyk-k wyk-przer"></i>Długa (K = 110)</span></p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-grid" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">−40</text><line class="w-grid" x1="38" x2="354" y1="124.0" y2="124.0"/><text x="31" y="129.0" text-anchor="end">−20</text><line class="w-base" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="68.0" y2="68.0"/><text x="31" y="73.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l2" d="M46.0 171.6 L346.0 31.6"/><path class="w-l1" d="M46.0 23.2 L346.0 163.2"/><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+<div><p class="fig-t">Razem: short box spread</p><svg class="wyk" viewBox="0 0 360 210" aria-hidden="true" focusable="false"><line class="w-grid" x1="38" x2="354" y1="152.0" y2="152.0"/><text x="31" y="157.0" text-anchor="end">−40</text><line class="w-grid" x1="38" x2="354" y1="124.0" y2="124.0"/><text x="31" y="129.0" text-anchor="end">−20</text><line class="w-base" x1="38" x2="354" y1="96.0" y2="96.0"/><text x="31" y="101.0" text-anchor="end">0</text><line class="w-grid" x1="38" x2="354" y1="68.0" y2="68.0"/><text x="31" y="73.0" text-anchor="end">20</text><line class="w-grid" x1="38" x2="354" y1="40.0" y2="40.0"/><text x="31" y="45.0" text-anchor="end">40</text><path class="w-l1" d="M46.0 98.8 L346.0 98.8"/><text class="wv" x="346.0" y="112.8" text-anchor="end">−2</text><text x="46.0" y="199" text-anchor="start">50</text><text x="121.0" y="199" text-anchor="middle">75</text><text x="196.0" y="199" text-anchor="middle">100</text><text x="271.0" y="199" text-anchor="middle">125</text><text x="346.0" y="199" text-anchor="end">150</text></svg></div>
+</div>
+<p class="fig-note">Wynik strategii nie zależy od ceny instrumentu bazowego. W przykładzie sprzedający otrzymuje dziś 8 i oddaje 10 w dniu wygaśnięcia, stąd wynik −2.</p>
+</figure>
+<p>Dlaczego to w ogóle możliwe? To bardzo proste, do ustalenia godziwej ceny opcji praktycy rynkowi od dawna posługują się modelem Blacka-Scholesa-Mertona. Zgodnie z modelem cena każdej opcji zależy od czterech czynników: cena instrumentu bazowego, zmienność instrumentu bazowego, czas do wygaśnięcia kontraktu oraz stopa zwrotu wolna od ryzyka. Box-spread pozwala w praktyce wyodrębnić z równania Blacka–Scholesa–Mertona jego ostatnią składową czyli stopy zwrotu wolną od ryzyka.</p>
+<h2 id="praktyczne-zastosowanie">Praktyczne zastosowanie</h2>
+<p>Jak podaje Giełda Opcji w Chicago (Cboe), w 2024 roku średnia dzienna wartość nominalna transakcji z wykorzystaniem strategii box-spread, opartej na opcjach na indeks S&amp;P500 (SPX), przekroczyła 900 mln USD. Tak wysoki poziom obrotu wskazuje na dużą płynność rynku, co sprawia, że strategia ta może stanowić praktyczną alternatywę dla tradycyjnych źródeł finansowania.</p>
+<p>Wybór opcji na indeks S&amp;P500 jest również istotny ze względu na tzw. assignment risk, czyli ryzyko wcześniejszego wykonania opcji przez jej nabywcę, co mogłoby doprowadzić do przedterminowego rozliczenia jednej z odnóg strategii. Natomiast opcje na indeks S&amp;P500 (SPX) są opcjami europejskimi, co oznacza, że mogą zostać wykonane wyłącznie w dniu wygaśnięcia. Ich rozliczenie następuje w formie pieniężnej, ponieważ sam indeks nie jest instrumentem, który można fizycznie dostarczyć. W rezultacie wyeliminowane jest ryzyko wcześniejszego wykonania opcji.</p>
+<h2 id="na-co-trzeba-uwazac-i-jakie-sa-ryzyka">Na co trzeba uważać i jakie są ryzyka?</h2>
+<p>Box-spready same w sobie nie wiążą się z dużym ryzykiem, ponieważ transakcje są rozliczane przez Options Clearing Corporation. To amerykańska izba rozliczeniowa, która specjalizuje się w transakcjach na instrumentach pochodnych, w tym opcjach. OCC od wielu dekad z powodzeniem rozlicza transakcje, nie odnotowując żadnych zakłóceń.</p>
+<p>Mając powyższe na uwadze należy wyróżnić ryzyko tzw. margin call, czyli przymusowej likwidacji portfela. To potencjalnie najważniejsza słabość box-spreadu. Analizując pożyczkę za pomocą rynku opcyjnego zakładamy, że zabezpieczeniem tej pozycji będzie portfel papierów wartościowych. Jeżeli wartość tego portfela spadnie broker może żądać dodatkowego depozytu, a w przypadku braku środków doprowadzi to do ostatecznego zamknięcia pozycji.</p>
+<p>Dodatkowy problem pojawia się w sytuacji, w której chcemy odkupić box-spread z rynku przed terminem wygaśnięcia, ponieważ wiąże się to z ryzykiem stopy procentowej. Spadek stóp procentowych może sprawić, że wcześniejsze zamknięcie pozycji będzie bardziej kosztowne.</p>
+<h2 id="czy-to-moze-byc-realna-alternatywa">Czy to może być realną alternatywą?</h2>
+<p>Podsumowując, box-spread to unikalny i niestandardowy sposób na zaciągnięcie pożyczki. Jego zaletą jest możliwość uzyskania środków pieniężnych bez konieczności sprzedaży posiadanych inwestycji, a koszt finansowania może być zbliżony do stopy zwrotu wolnej od ryzyka. Nie oznacza to jednak, że jest to w każdym wypadku korzystniejsze od kredytu, ponieważ inwestor musi uwzględnić wymogi depozytowe, portfel inwestycyjny i koszty transakcyjne.</p>
+<p>Osoby rozważające strategię box-spread powinny zapoznać się z rynkiem opcji i rozważyć współpracę z profesjonalistą lub doradcą z branży finansowej.</p>
+<p class="note">Artykuł wyraża poglądy autora, ma charakter edukacyjny i nie jest poradą inwestycyjną. Zob. <a href="../nota-prawna.html">Nota prawna</a>.</p>
+<p><a href="../artykuly.html" style="font-weight:700">Wszystkie artykuły</a></p>
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<strong>Fundusz Index · Koło Naukowe Rynku Kapitałowego INDEX, Uniwersytet Ekonomiczny w Krakowie</strong>
+<p>Fundusz Index to edukacyjny projekt studentów prowadzony przez Fundację Index (KRS 0001137760). Nie jest funduszem inwestycyjnym w rozumieniu ustawy z 27 maja 2004 r. o funduszach inwestycyjnych, nie zbiera pieniędzy na inwestycje i nie prowadzi działalności maklerskiej. Portfel jest wirtualny. Analizy wyrażają poglądy autorów i nie są poradą inwestycyjną.</p>
+<p class="legal-links"><a href="../o-funduszu.html#kontakt">Kontakt</a><a href="../nota-prawna.html">Nota prawna</a><a href="../polityka-prywatnosci.html">Polityka prywatności</a><a href="../regulamin-newslettera.html">Regulamin newslettera</a><a href="https://www.linkedin.com/company/index-fund">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61596838176629">Facebook</a><a href="https://www.instagram.com/fundusz.index/">Instagram</a><a href="https://www.tiktok.com/@funduszindex">TikTok</a></p>
+</div>
+</footer>
+</body>
+</html>

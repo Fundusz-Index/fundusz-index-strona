@@ -1,6 +1,15 @@
 [
   {
     "dzial": "Edukacja",
+    "data": "2026-12-17",
+    "tytul": "Jak dostać kredyt z oprocentowaniem zbliżonym do stopy zwrotu wolnej od ryzyka, czyli jak działa box-spread",
+    "wstep": "Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?",
+    "autor": "Tomasz Noga",
+    "link": "artykuly/2026-12-box-spread.html",
+    "link_en": "en/artykuly/2026-12-box-spread.html"
+  },
+  {
+    "dzial": "Edukacja",
     "data": "2026-12-14",
     "tytul": "Czy wykrycie luk w zabezpieczeniach przez modele AI powinno budzić powód do obaw?",
     "wstep": "W listopadzie sieć obiegła plotka, że laboratorium AI złamało RSA-2048. Badania dotyczyły jednak kryptografii postkwantowej, nie RSA. Co naprawdę się zmieniło i dlaczego wykryta luka to jeszcze nie powód do paniki?",
