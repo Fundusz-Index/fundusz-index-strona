@@ -266,6 +266,13 @@ tbody tr { border-top: 1px solid var(--line); }
 .member-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 12px; }
 .member-grid .person { width: auto; }
 .member-grid .avatar { width: 56px; height: 56px; font-size: 14px; }
+.org .person { width: auto; min-width: 150px; }
+.org .person b { white-space: nowrap; }
+@media (max-width: 640px) {
+  .org-inner { min-width: 0; }
+  .org-teams { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .org-teams::before, .org-team > .vline { display: none; }
+}
 a.person { text-decoration: none; color: inherit; border-radius: var(--radius); }
 a.person b { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
 a.person:hover b, a.person:focus-visible b { text-decoration-color: currentColor; }

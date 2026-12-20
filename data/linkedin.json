@@ -1,4 +1,25 @@
 {
-  "_opis": "Profile LinkedIn osób z zakładki O funduszu. Klucz to imię i nazwisko dokładnie tak jak na stronie, wartość to adres https://www.linkedin.com/in/... Osoba z wpisem dostaje na stronie ikonę i link (zarząd i lista analityków). Osoby bez profilu po prostu pomijamy.",
-  "osoby": {}
+  "_opis": "Profile LinkedIn osób z zakładki Zespół (zespol.html). Klucz to imię i nazwisko dokładnie tak jak na stronie, wartość to adres https://www.linkedin.com/in/... Osoba z wpisem dostaje na stronie ikonę i link (zarząd i lista analityków). Osoby bez profilu po prostu pomijamy.",
+  "osoby": {
+    "Szymon Jakubowski": "https://www.linkedin.com/in/szymon-jakubowski-corporate-finance/",
+    "Wojciech Łopatecki": "https://www.linkedin.com/in/wojciech-%C5%82opatecki-619a5138b/",
+    "Michał Bożek": "https://www.linkedin.com/in/michalbozek2003/",
+    "Mikołaj Bujacz": "https://www.linkedin.com/in/miko%C5%82aj-bujacz-41773933b/",
+    "Paweł Osiński": "https://www.linkedin.com/in/pawel-osinski-profil/",
+    "Filip Timofiejczuk": "https://www.linkedin.com/in/filip-timofiejczuk-6a2592277/",
+    "Mikołaj Małek": "https://www.linkedin.com/in/miko%C5%82aj-ma%C5%82ek-3a551a273/",
+    "Hubert Kamiński": "https://www.linkedin.com/in/hubert-kami%C5%84ski/",
+    "Kacper Ziętek": "https://www.linkedin.com/in/kacper-zi%C4%99tek-29b7993a4/",
+    "Radosław Bobeł": "https://www.linkedin.com/in/radoslawbobel/",
+    "Wiktor Kaczor": "https://www.linkedin.com/in/wiktor-kaczor-866b9538b/",
+    "Miłosz Marszałek": "https://www.linkedin.com/in/mi%C5%82osz-marsza%C5%82ek-340112342/",
+    "Zuzanna Miska": "https://www.linkedin.com/in/zuzanna-miska-aa9bb9451/",
+    "Michał Gronostaj": "https://www.linkedin.com/in/michal-gronostaj-27b7903a0/",
+    "Maksymilian Sabuda": "https://www.linkedin.com/in/maksymilian-sabuda-92042740b/",
+    "Wiktor Mądry": "https://www.linkedin.com/in/wiktor-m%C4%85dry-b6a2b2288/",
+    "Magdalena Serafin": "https://www.linkedin.com/in/magdalena-serafin-77a95b446/",
+    "Cezary Perłowski": "https://www.linkedin.com/in/cezary-per%C5%82owski-652114418/",
+    "Adam Przyprawa": "https://www.linkedin.com/in/adamprzyprawa/",
+    "Paweł Kobyłko": "https://www.linkedin.com/in/pawel-kobylko/"
+  }
 }

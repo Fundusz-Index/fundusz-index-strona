@@ -46,6 +46,12 @@
     <loc>https://fundusz.knrkindex.pl/regulamin-newslettera.html</loc>
   </url>
   <url>
+    <loc>https://fundusz.knrkindex.pl/zespol.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/zespol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/zespol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/zespol.html"/>
+  </url>
+  <url>
     <loc>https://fundusz.knrkindex.pl/analizy/amd.html</loc>
   </url>
   <url>
@@ -128,6 +134,12 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/portfel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/portfel.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/portfel.html"/>
+  </url>
+  <url>
+    <loc>https://fundusz.knrkindex.pl/en/zespol.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fundusz.knrkindex.pl/zespol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fundusz.knrkindex.pl/en/zespol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fundusz.knrkindex.pl/zespol.html"/>
   </url>
   <url>
     <loc>https://fundusz.knrkindex.pl/en/artykuly/2026-11-ropa-ormuz-gaz.html</loc>

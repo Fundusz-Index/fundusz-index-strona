@@ -246,12 +246,12 @@ def sprawdz_linkedin(r):
     if not isinstance(osoby, dict):
         r.blad(g, "pole 'osoby' musi być obiektem {\"Imię Nazwisko\": \"adres\"}")
         return
-    strona = (ROOT / "o-funduszu.html").read_text(encoding="utf-8")
+    strona = (ROOT / "zespol.html").read_text(encoding="utf-8")
     for imie, url in osoby.items():
         if not re.match(r"^https://(www\.)?linkedin\.com/in/[^/?#\s]+/?$", str(url)):
             r.blad(g, f"{imie}: adres musi mieć postać https://www.linkedin.com/in/nazwa-profilu/")
         if f">{imie}</b>" not in strona:
-            r.blad(g, f"{imie}: nie ma takiej osoby w o-funduszu.html (imię i nazwisko muszą być identyczne)")
+            r.blad(g, f"{imie}: nie ma takiej osoby w zespol.html (imię i nazwisko muszą być identyczne)")
 
 
 class Linki(HTMLParser):
