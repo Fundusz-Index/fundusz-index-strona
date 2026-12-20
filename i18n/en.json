@@ -341,7 +341,9 @@
   "Zgadzam się": "I agree",
   "Ustawienia cookies": "Cookie settings",
   "Jak dostać kredyt z oprocentowaniem zbliżonym do stopy zwrotu wolnej od ryzyka, czyli jak działa box-spread": "How to borrow at close to the risk-free rate, or how a box spread works",
-  "Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?": "A box spread is an options strategy that lets you \"borrow\" money directly from the market at a cost close to the risk-free rate. How does it work, what does it cost and what should you watch out for?"
+  "Box-spread to strategia opcyjna, która pozwala „pożyczyć” pieniądze bezpośrednio od rynku, po koszcie zbliżonym do stopy zwrotu wolnej od ryzyka. Jak działa, ile kosztuje i na co trzeba uważać?": "A box spread is an options strategy that lets you \"borrow\" money directly from the market at a cost close to the risk-free rate. How does it work, what does it cost and what should you watch out for?",
+  "Koniec złotej ery Visa i Mastercard? Stablecoiny zmieniają rynek płatności": "The end of Visa and Mastercard's golden era? Stablecoins are changing the payments market",
+  "Według Alvarez & Marsal płatności stablecoinami w pierwszych ośmiu miesiącach 2026 roku wyniosły co najmniej 401 mld USD. To wciąż niewielka część rynku, ale realna alternatywa dla kart może osłabić siłę cenową, na której Visa i Mastercard przez dekady budowały rentowność.": "According to Alvarez & Marsal, stablecoin payments in the first eight months of 2026 reached at least USD 401bn. That is still a small part of the market, but a real alternative to cards could weaken the pricing power on which Visa and Mastercard have built their profitability for decades."
  },
  "bez_zmian": [
   "@fundusz.index",
