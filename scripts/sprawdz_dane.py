@@ -237,6 +237,23 @@ def sprawdz_ogloszenie(r):
             r.blad(g, "pole 'do' musi być datą RRRR-MM-DD (dzień, po którym ogłoszenie znika)")
 
 
+def sprawdz_linkedin(r):
+    d = wczytaj_json(r, "linkedin.json")
+    if d is None:
+        return
+    g = "data/linkedin.json"
+    osoby = d.get("osoby")
+    if not isinstance(osoby, dict):
+        r.blad(g, "pole 'osoby' musi być obiektem {\"Imię Nazwisko\": \"adres\"}")
+        return
+    strona = (ROOT / "o-funduszu.html").read_text(encoding="utf-8")
+    for imie, url in osoby.items():
+        if not re.match(r"^https://(www\.)?linkedin\.com/in/[^/?#\s]+/?$", str(url)):
+            r.blad(g, f"{imie}: adres musi mieć postać https://www.linkedin.com/in/nazwa-profilu/")
+        if f">{imie}</b>" not in strona:
+            r.blad(g, f"{imie}: nie ma takiej osoby w o-funduszu.html (imię i nazwisko muszą być identyczne)")
+
+
 class Linki(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -368,6 +385,7 @@ def sprawdz(publikacja=False):
     sprawdz_analizy(r)
     sprawdz_artykuly(r)
     sprawdz_ogloszenie(r)
+    sprawdz_linkedin(r)
     sprawdz_kalendarz(r)
     sprawdz_strony(r)
     sprawdz_tlumaczenia(r)

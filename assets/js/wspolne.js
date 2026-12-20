@@ -200,6 +200,32 @@
     box.hidden = false;
   }
 
+  /* O funduszu: osoby z profilem w data/linkedin.json dostają link i ikonę LinkedIna.
+     Dopasowanie po imieniu i nazwisku z <b> w karcie .person. */
+  var IKONA_LI = '<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' +
+    'M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z M6.5 9.5h2.6v8H6.5z M7.8 5.6a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3z ' +
+    'M10.8 9.5h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.3 0 3 1.4 3 3.6v4.6h-2.6v-4.1c0-1-.2-1.9-1.3-1.9s-1.6.8-1.6 1.9v4.1h-2.6z"/></svg>';
+  function linkedin() {
+    var ludzie = document.querySelectorAll('.person');
+    if (!ludzie.length) return;
+    FI.json('linkedin.json').then(function (d) {
+      var m = (d && d.osoby) || {};
+      ludzie.forEach(function (el) {
+        var b = el.querySelector('b');
+        var url = b && m[b.textContent.trim()];
+        if (!url || !/^https:\/\/(www\.)?linkedin\.com\/in\//.test(url)) return;
+        var a = document.createElement('a');
+        a.className = 'person';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        while (el.firstChild) a.appendChild(el.firstChild);
+        b.insertAdjacentHTML('beforeend', IKONA_LI + '<span class="sr-only"> (LinkedIn)</span>');
+        if (el.tagName === 'LI') { el.removeAttribute('class'); el.appendChild(a); } else el.parentNode.replaceChild(a, el);
+      });
+    }).catch(function () {});
+  }
+
   FI.portfolio = FI.json('portfolio.json');
   FI.portfolio.then(function (p) {
     demoNotes(p);
@@ -209,4 +235,5 @@
   }).catch(function (e) { console.error(e); });
   announcement();
   calendar();
+  linkedin();
 })();

@@ -1,0 +1,4 @@
+{
+  "_opis": "Profile LinkedIn osób z zakładki O funduszu. Klucz to imię i nazwisko dokładnie tak jak na stronie, wartość to adres https://www.linkedin.com/in/... Osoba z wpisem dostaje na stronie ikonę i link (zarząd i lista analityków). Osoby bez profilu po prostu pomijamy.",
+  "osoby": {}
+}

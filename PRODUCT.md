@@ -68,7 +68,7 @@ Fundusz publikuje każdą decyzję razem z analizą, datą i nazwiskami autorów
 - Mówimy „my”. Piszemy o tym, co zrobiliśmy, nie o tym, jacy jesteśmy.
 - Strona nie może przypominać strony funduszu Hossa ProCapital.
 - Nie wspominamy dawnego sponsora ani dawnego koordynatora.
-- Partnerów i Wall Street Prep wymieniamy tylko za zgodą.
+- Partnerów wymieniamy tylko za zgodą. Wall Street Prep wymieniamy jako platformę do onboardingu nowych członków (decyzja Szymona z 20.12.2026), bez „pierwsi w Polsce” i bez liczby zapisanych osób.
 - Linki do plików oznaczamy samym „(PDF)”.
 
 ## Evidence on Hand

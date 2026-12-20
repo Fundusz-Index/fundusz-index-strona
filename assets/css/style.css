@@ -263,8 +263,20 @@ tbody tr { border-top: 1px solid var(--line); }
 .org-team { display: flex; flex-direction: column; align-items: center; }
 .org-team .card { width: 100%; align-items: center; }
 .people { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.member-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px 16px; }
+.member-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 12px; }
 .member-grid .person { width: auto; }
+.member-grid .avatar { width: 56px; height: 56px; font-size: 14px; }
+a.person { text-decoration: none; color: inherit; border-radius: var(--radius); }
+a.person b { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+a.person:hover b, a.person:focus-visible b { text-decoration-color: currentColor; }
+.person .li { width: 14px; height: 14px; margin-left: 5px; vertical-align: -2px; color: var(--ink-2); }
+a.person:hover .li, a.person:focus-visible .li { color: var(--s2); }
+
+/* spis sekcji na stronie */
+.page-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.page-nav a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.page-nav a:hover, .page-nav a:focus-visible { border-color: var(--ink); }
+main section[id] { scroll-margin-top: 24px; }
 
 /* stopka */
 .site-footer { background: var(--band-bg); color: var(--band-muted); }
