@@ -279,6 +279,12 @@ a.person:hover b, a.person:focus-visible b { text-decoration-color: currentColor
 .person .li { width: 14px; height: 14px; margin-left: 5px; vertical-align: -2px; color: var(--ink-2); }
 a.person:hover .li, a.person:focus-visible .li { color: var(--s2); }
 
+/* pasek liczb pod opisem (O funduszu) */
+.stat-strip { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.stat-strip > div { padding: 14px 16px 2px 0; display: flex; flex-direction: column; gap: 4px; }
+.stat-strip dt { font-size: 13px; color: var(--ink-2); }
+.stat-strip dd { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2; }
+
 /* spis sekcji na stronie */
 .page-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .page-nav a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
