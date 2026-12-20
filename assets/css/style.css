@@ -278,6 +278,12 @@ a.person b { text-decoration: underline; text-decoration-color: transparent; tex
 a.person:hover b, a.person:focus-visible b { text-decoration-color: currentColor; }
 .person .li { width: 14px; height: 14px; margin-left: 5px; vertical-align: -2px; color: var(--ink-2); }
 a.person:hover .li, a.person:focus-visible .li { color: var(--s2); }
+/* Karta osoby z LinkedInem: po najechaniu ramka wokół osoby i obwódka kółka (bez zmiany układu) */
+a.person { position: relative; }
+a.person::before { content: ""; position: absolute; inset: -12px -8px -8px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); opacity: 0; pointer-events: none; }
+a.person:hover::before, a.person:focus-visible::before { opacity: 1; }
+a.person:hover .avatar, a.person:focus-visible .avatar { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--s2); }
+a.person:focus-visible { outline: none; }
 
 /* pasek liczb pod opisem (O funduszu) */
 .stat-strip { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
@@ -478,6 +484,10 @@ main.links-page { max-width: 640px; gap: 28px; }
 
 /* ---------- ruch: wejście nagłówka raz przy wczytaniu, odpowiedź na najechanie i kliknięcie ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  a.person::before { transform: scale(0.94); transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  a.person .avatar { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  a.person:focus-visible::before { transform: scale(1); }
+  a.person:focus-visible .avatar { transform: scale(1.06); }
   @keyframes fi-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes fi-settle { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
   .hero-text > * { animation: fi-rise 520ms cubic-bezier(.22, 1, .36, 1) both; }
@@ -490,6 +500,8 @@ main.links-page { max-width: 640px; gap: 28px; }
   .card-link, .card-hover { transition: transform 180ms cubic-bezier(.2, .8, .2, 1), border-color 180ms, box-shadow 180ms; }
   .nav a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 3px; transition: background-size 150ms cubic-bezier(.2, .8, .2, 1), color 150ms; }
   @media (hover: hover) and (pointer: fine) {
+    a.person:hover::before { transform: scale(1); }
+    a.person:hover .avatar { transform: scale(1.06); }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .card-link:hover, .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(13, 13, 13, 0.08); border-color: var(--line-strong); }
     .nav a:hover:not([aria-current="page"]) { background-size: 100% 3px; color: var(--ink); }
