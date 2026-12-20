@@ -1,6 +1,7 @@
 {
   "_opis": "Profile LinkedIn osób z zakładki Zespół (zespol.html). Klucz to imię i nazwisko dokładnie tak jak na stronie, wartość to adres https://www.linkedin.com/in/... Osoba z wpisem dostaje na stronie ikonę i link (zarząd i lista analityków). Osoby bez profilu po prostu pomijamy.",
   "osoby": {
+    "Krzysztof Paś": "https://www.linkedin.com/in/krzysztof-pa%C5%9B-749307327/",
     "Szymon Jakubowski": "https://www.linkedin.com/in/szymon-jakubowski-corporate-finance/",
     "Wojciech Łopatecki": "https://www.linkedin.com/in/wojciech-%C5%82opatecki-619a5138b/",
     "Michał Bożek": "https://www.linkedin.com/in/michalbozek2003/",
