@@ -119,7 +119,6 @@
   "Zwrot": "Return",
   "Każde kupno i każda sprzedaż z datą. Najnowsze na górze.": "Every buy and every sell, dated. Newest first.",
   "Analizy spółek": "Company analyses",
-  "Każda analiza to raport w PDF z nazwiskami autorów. Na razie wszystkie dotyczą spółek z portfela.": "Each analysis is a PDF report signed by its authors. So far all of them cover companies in the portfolio. The reports are in Polish.",
   "Filtry": "Filters",
   "Sektor": "Sector",
   "Status": "Status",
@@ -360,7 +359,12 @@
   "Zarząd i analitycy Funduszu Index. Każdy członek pisze analizy i działa w jednej z sekcji funduszu. Ikona przy nazwisku prowadzi do profilu na LinkedInie.": "The board and analysts of Index Fund. Every member writes analyses and works in one of the fund's sections. The icon next to a name links to that person's LinkedIn profile.",
   "Zarząd i analitycy funduszu, z profilami na LinkedInie.": "The fund's board and analysts, with their LinkedIn profiles.",
   "Zespół · Fundusz Index": "Team · Index Fund",
-  "Zobacz, jak wygląda rekrutacja do funduszu.": "See how recruitment to the fund works."
+  "Zobacz, jak wygląda rekrutacja do funduszu.": "See how recruitment to the fund works.",
+  "Technologia · listopad 2026 · poza portfelem": "Technology · November 2026 · outside the portfolio",
+  "Technologia, oprogramowanie": "Technology, software",
+  "oprogramowanie": "software",
+  "Platforma do monitorowania aplikacji w chmurze, szybki wzrost dzięki klientom AI i wysoki koszt akcji dla pracowników. Model DCF na lata 2026-2040 i porównanie z sześcioma spółkami z branży.": "A platform for monitoring cloud applications, fast growth driven by AI customers and a high cost of stock-based pay. DCF model for 2026-2040 and a comparison with six industry peers.",
+  "Każda analiza to raport w PDF z nazwiskami autorów. Publikujemy także analizy spółek, które nie weszły do portfela.": "Each analysis is a PDF report signed by its authors. We also publish analyses of companies that did not enter the portfolio. The reports are in Polish."
  },
  "bez_zmian": [
   "@fundusz.index",
@@ -461,6 +465,10 @@
   "WOOD & Company",
   "Insignis TFI",
   "hubraum",
-  "Euroclear"
+  "Euroclear",
+  "Datadog (DDOG)",
+  "Hubert Kamiński, Jakub Kochański, Mikołaj Madejczyk, Miłosz Marszałek",
+  "Datadog",
+  "DDOG"
  ]
 }

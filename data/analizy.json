@@ -1,5 +1,18 @@
 [
   {
+    "ticker": "DDOG",
+    "nazwa": "Datadog",
+    "sektor": "Technologia",
+    "data": "2026-11",
+    "data_tekst": "listopad 2026",
+    "metoda": "DCF i porównawcza",
+    "pliki": "PDF",
+    "teza": "Platforma do monitorowania aplikacji w chmurze, szybki wzrost dzięki klientom AI i wysoki koszt akcji dla pracowników. Model DCF na lata 2026-2040 i porównanie z sześcioma spółkami z branży.",
+    "autorzy": "Hubert Kamiński, Jakub Kochański, Mikołaj Madejczyk, Miłosz Marszałek",
+    "link": "analizy/ddog.html",
+    "raport": "pliki/analizy/fundusz-index-ddog-2026-11.pdf"
+  },
+  {
     "ticker": "FSLR",
     "nazwa": "First Solar",
     "sektor": "Technologia",
